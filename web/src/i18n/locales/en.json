@@ -1,0 +1,27 @@
+{
+  "app": {
+    "name": "NeuroLab"
+  },
+  "home": {
+    "title": "NeuroLab"
+  },
+  "topbar": {
+    "switchLanguage": "Switch to {{language}}",
+    "settings": "Settings"
+  },
+  "settings": {
+    "title": "Settings",
+    "close": "Close",
+    "languageSwitch": {
+      "heading": "Language switch",
+      "hint": "The flag switches between these two languages.",
+      "slot": "Language {{number}}"
+    }
+  },
+  "intro": {
+    "adding": "> adding noise…",
+    "sampling": "> sampling noise…",
+    "denoising": "> denoising… step {{step}}/{{steps}}",
+    "done": "> done"
+  }
+}

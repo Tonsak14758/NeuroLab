@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { DenoiseContext } from './context.js'
 import { createDenoiseEngine } from './engine.js'
 import { noiseParticles, particleBudget, sampleScreen, viewportSize } from './sampleScreen.js'
 import './denoise.css'
@@ -7,16 +8,44 @@ import './denoise.css'
 const INTERACTIVE =
   'a, button, input, select, textarea, label, summary, [role="button"], [contenteditable="true"], [data-denoise-no-replay]'
 
+// After starting a dissolve, wait this long before changing the page, so the
+// old page has faded out first (the CSS fade takes 0.25 s).
+const FADE_OUT_MS = 280
+
+const DEFAULT_STATUS = {
+  adding: () => '> adding noise…',
+  sampling: () => '> sampling noise…',
+  denoising: ({ step, steps }) => `> denoising… step ${step}/${steps}`,
+  done: () => '> done',
+}
+const defaultStatusText = (status) => DEFAULT_STATUS[status.key]?.(status) ?? ''
+
 /**
  * Plays a "denoising" intro when the page opens: the screen starts as random
  * coloured noise and settles into whatever is rendered inside this component.
  * Afterwards, moving the pointer adds noise locally and clicking replays it.
+ *
+ * Content inside can call useDenoise().transition(change) to apply a change
+ * (such as a new language) behind a dissolve: noise in, change, denoise out.
+ * statusText({ key, step, steps }) words the status line, e.g. per language.
  */
-export default function DenoiseIntro({ children, steps = 50, showStatus = true }) {
+export default function DenoiseIntro({ children, steps = 50, showStatus = true, statusText = defaultStatusText }) {
   const wrapRef = useRef(null)
   const contentRef = useRef(null)
   const canvasRef = useRef(null)
   const statusRef = useRef(null)
+  const controlsRef = useRef(null) // { engine, resample, fail } while running
+  const statusTextRef = useRef(statusText)
+  const lastStatusRef = useRef(null)
+  const busyRef = useRef(false)
+
+  // Keep the latest wording, and reword the visible status line (e.g. after a language change).
+  useLayoutEffect(() => {
+    statusTextRef.current = statusText
+    if (statusRef.current && lastStatusRef.current) {
+      statusRef.current.textContent = statusText(lastStatusRef.current)
+    }
+  })
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -24,6 +53,10 @@ export default function DenoiseIntro({ children, steps = 50, showStatus = true }
     const canvas = canvasRef.current
     const setPhase = (phase) => {
       wrap.dataset.phase = phase
+    }
+    const showStatusLine = (status) => {
+      lastStatusRef.current = status
+      if (statusRef.current) statusRef.current.textContent = status ? statusTextRef.current(status) : ''
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -34,14 +67,9 @@ export default function DenoiseIntro({ children, steps = 50, showStatus = true }
     const engine = createDenoiseEngine(canvas, {
       steps,
       onPhase: setPhase,
-      onStatus: (text) => {
-        if (statusRef.current) statusRef.current.textContent = text
-      },
+      onStatus: showStatusLine,
       onMask: (mask) => applyMask(content, mask),
-      onFail: () => {
-        applyMask(content, null)
-        setPhase('static')
-      },
+      onFail: () => fail(),
     })
     if (!engine) {
       setPhase('static')
@@ -53,12 +81,23 @@ export default function DenoiseIntro({ children, steps = 50, showStatus = true }
     const budget = particleBudget()
     engine.setWeak(budget.weak)
 
+    // Something went wrong: show the page without the animation.
+    function fail() {
+      controlsRef.current = null
+      engine.destroy()
+      applyMask(content, null)
+      showStatusLine(null)
+      setPhase('static')
+    }
+
     const fit = () => {
       const { width, height } = viewportSize()
       engine.resize(width, height, Math.min(window.devicePixelRatio || 1, 2))
     }
 
+    // Copies the page as it is now into particle targets.
     const resample = async () => {
+      void content.offsetHeight // lay out new content now, so any font it needs starts loading
       await document.fonts.ready
       await new Promise((resolve) => requestAnimationFrame(resolve))
       if (signal.aborted) return false
@@ -67,40 +106,37 @@ export default function DenoiseIntro({ children, steps = 50, showStatus = true }
       engine.setParticles(particles)
       return true
     }
+    const refresh = () => resample().catch(fail)
 
     // Show noise straight away; the engine holds it until the page is sampled.
     fit()
     engine.setParticles({ ...noiseParticles(budget), ready: false })
     engine.play({ freezeAt: debugFreezeTime() })
-    resample().catch(() => {
-      engine.destroy()
-      applyMask(content, null)
-      setPhase('static')
-    })
+    refresh()
+    controlsRef.current = { engine, resample, fail }
 
     let timer = 0
-    const later = (fn) => {
+    const later = () => {
       window.clearTimeout(timer)
-      timer = window.setTimeout(fn, 180)
+      timer = window.setTimeout(refresh, 180)
     }
     const onResize = () => {
       fit()
-      later(resample)
+      later()
     }
-    const onLayoutChange = () => later(resample)
     const onMove = (event) => engine.pointer(event.clientX, event.clientY)
     const onDown = (event) => engine.pointer(event.clientX, event.clientY, { snap: true })
     const onOut = (event) => {
       if (!event.relatedTarget) engine.pointerLeave()
     }
     const onClick = (event) => {
-      if (!engine.isIdle || event.target.closest(INTERACTIVE)) return
+      if (!engine.isIdle || busyRef.current || event.target.closest(INTERACTIVE)) return
       engine.play({ fromCurrent: true })
     }
 
     window.addEventListener('resize', onResize, { signal })
-    window.addEventListener('scroll', onLayoutChange, { passive: true, signal })
-    document.fonts.addEventListener('loadingdone', onLayoutChange, { signal })
+    window.addEventListener('scroll', later, { passive: true, signal })
+    document.fonts.addEventListener('loadingdone', later, { signal })
     window.addEventListener('pointermove', onMove, { passive: true, signal })
     window.addEventListener('pointerdown', onDown, { passive: true, signal })
     window.addEventListener('pointerout', onOut, { signal })
@@ -109,19 +145,49 @@ export default function DenoiseIntro({ children, steps = 50, showStatus = true }
     return () => {
       lifetime.abort() // also removes every listener above
       window.clearTimeout(timer)
+      controlsRef.current = null
       engine.destroy()
       applyMask(content, null)
     }
   }, [steps])
 
+  // Dissolve into noise, apply the change, then denoise into the new page.
+  // `change` may be async (e.g. load fonts first); the noise holds until it's done.
+  const transition = useCallback(async (change) => {
+    if (busyRef.current) return
+    const controls = controlsRef.current
+    if (!controls || !controls.engine.isIdle) {
+      // No animation (reduced motion, no WebGL) or the intro is still playing:
+      // apply the change and refresh the particles.
+      await change()
+      if (controls) controls.resample().catch(controls.fail)
+      return
+    }
+    busyRef.current = true
+    try {
+      controls.engine.play({ fromCurrent: true, waitForTargets: true })
+      await new Promise((resolve) => window.setTimeout(resolve, FADE_OUT_MS))
+      await change()
+      await controls.resample()
+    } catch {
+      controls.fail()
+    } finally {
+      busyRef.current = false
+    }
+  }, [])
+
+  const api = useMemo(() => ({ transition }), [transition])
+
   return (
-    <div ref={wrapRef} className="denoise" data-phase="loading">
-      <div ref={contentRef} className="denoise__content">
-        {children}
+    <DenoiseContext.Provider value={api}>
+      <div ref={wrapRef} className="denoise" data-phase="loading">
+        <div ref={contentRef} className="denoise__content">
+          {children}
+        </div>
+        <canvas ref={canvasRef} className="denoise__canvas" aria-hidden="true" />
+        {showStatus && <p ref={statusRef} className="denoise__status" aria-hidden="true" />}
       </div>
-      <canvas ref={canvasRef} className="denoise__canvas" aria-hidden="true" />
-      {showStatus && <p ref={statusRef} className="denoise__status" aria-hidden="true" />}
-    </div>
+    </DenoiseContext.Provider>
   )
 }
 

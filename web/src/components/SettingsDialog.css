@@ -1,0 +1,89 @@
+.settings {
+  width: min(24rem, calc(100vw - 2rem));
+  max-width: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--nl-green);
+  font-family: var(--nl-font-mono);
+}
+
+.settings::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.settings__panel {
+  padding: 1.25rem;
+  border: 1px solid var(--nl-green);
+  border-radius: 0.75rem;
+  background: var(--nl-bg);
+  box-shadow: 0 0 2rem var(--nl-glow-soft);
+}
+
+.settings__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.settings__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.settings__close {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--nl-green);
+  font: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.settings__heading {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+}
+
+.settings__hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--nl-green-dim);
+}
+
+.settings__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.settings__field select {
+  min-width: 9rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.4rem;
+  background: #000;
+  color: var(--nl-green);
+  font: inherit;
+}
+
+.settings__close:hover,
+.settings__field select:hover {
+  border-color: var(--nl-green);
+}
+
+.settings__close:focus-visible,
+.settings__field select:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}

@@ -158,6 +158,7 @@ export function createDenoiseEngine(canvas, { steps = 50, onPhase, onStatus, onM
     count: 0,
     drawCount: 0,
     ready: false, // true once the particles come from the real page
+    pending: null, // new particles waiting until the screen is pure noise
     quality: 1,
     point: 2,
     clock: 0,
@@ -198,10 +199,12 @@ export function createDenoiseEngine(canvas, { steps = 50, onPhase, onStatus, onM
     if (!s.raf && s.mode !== 'off') s.raf = requestAnimationFrame(frame)
   }
 
-  function setStatus(text) {
-    if (text === s.status) return
-    s.status = text
-    onStatus?.(text)
+  // Reports { key, step, steps } (or null), so the page can word it in any language.
+  function setStatus(key, step = 0) {
+    const id = key ? `${key}:${step}` : ''
+    if (id === s.status) return
+    s.status = id
+    onStatus?.(key ? { key, step, steps } : null)
   }
 
   function setBlur(px) {
@@ -234,25 +237,31 @@ export function createDenoiseEngine(canvas, { steps = 50, onPhase, onStatus, onM
     const t = s.frozen ?? s.elapsed
     adaptQuality(dt)
 
+    // New particles that arrived while noise was still being added: swap them
+    // in now that the screen is pure noise.
+    if (s.pending && t >= s.renoise) {
+      applyParticles(s.pending)
+      s.pending = null
+    }
+
     let local = t
     let sigma
     if (s.renoise > 0 && local < s.renoise) {
       const u = local / s.renoise
       sigma = u * u * (3 - 2 * u)
-      setStatus('> adding noise…')
+      setStatus('adding')
     } else {
       local -= s.renoise
       if (local < T_NOISE) {
         sigma = 1
-        setStatus('> sampling noise…')
+        setStatus('sampling')
       } else if (local < T_NOISE + T_DENOISE) {
         const u = (local - T_NOISE) / T_DENOISE
         sigma = 1 - u
-        const step = Math.min(steps, Math.max(1, Math.round(u * steps)))
-        setStatus(`> denoising… step ${step}/${steps}`)
+        setStatus('denoising', Math.min(steps, Math.max(1, Math.round(u * steps))))
       } else {
         sigma = 0
-        setStatus('> done')
+        setStatus('done')
       }
     }
     s.sigma = sigma
@@ -293,7 +302,7 @@ export function createDenoiseEngine(canvas, { steps = 50, onPhase, onStatus, onM
     s.sigma = 0
     s.glow = 1
     setBlur(0)
-    setStatus('')
+    setStatus(null)
     render(s.clock)
     onPhase?.('idle')
   }
@@ -310,6 +319,15 @@ export function createDenoiseEngine(canvas, { steps = 50, onPhase, onStatus, onM
     }
     onMask?.({ x: s.pointer.x, y: s.pointer.y, radius: s.radius, energy: s.energy })
     return true
+  }
+
+  function applyParticles({ data, count, step, ready = true }) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
+    s.count = count
+    s.drawCount = Math.round(count * s.quality)
+    s.point = Math.max(1.6, step * 1.5)
+    s.ready = ready
   }
 
   function bindAttrib(location, size, offset) {
@@ -371,23 +389,28 @@ export function createDenoiseEngine(canvas, { steps = 50, onPhase, onStatus, onM
       if (!s.raf) render(s.frozen ?? s.clock)
     },
 
-    // ready: false for placeholder noise shown while the page is sampled.
-    setParticles({ data, count, step, ready = true }) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
-      s.count = count
-      s.drawCount = Math.round(count * s.quality)
-      s.point = Math.max(1.6, step * 1.5)
-      s.ready = ready
+    // { data, count, step, ready }. ready: false for placeholder noise shown
+    // while the page is sampled.
+    setParticles(particles) {
+      // During a replay, wait until the screen is pure noise before swapping
+      // in new targets, so the swap can't be seen.
+      if (s.mode === 'intro' && s.renoise > 0 && s.elapsed < s.renoise) {
+        s.pending = particles
+        return
+      }
+      s.pending = null
+      applyParticles(particles)
       if (!s.raf) render(s.frozen ?? s.clock)
     },
 
     // Starts the intro. fromCurrent: add noise to the clean page first (replay).
+    // waitForTargets: hold the noise until setParticles() brings the new page.
     // freezeAt: development aid that renders one frame at that time.
-    play({ fromCurrent = false, freezeAt } = {}) {
+    play({ fromCurrent = false, waitForTargets = false, freezeAt } = {}) {
       if (s.mode === 'off') return
       s.mode = 'intro'
       s.renoise = fromCurrent ? T_RENOISE : 0
+      if (waitForTargets) s.ready = false
       s.elapsed = 0
       s.handedOff = false
       s.frozen = Number.isFinite(freezeAt) ? freezeAt : null

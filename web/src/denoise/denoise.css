@@ -8,9 +8,11 @@
   transition: opacity 0.6s ease;
 }
 
+/* Hidden (and not clickable) while the particles own the screen. */
 .denoise[data-phase='loading'] .denoise__content,
 .denoise[data-phase='intro'] .denoise__content {
   opacity: 0;
+  pointer-events: none;
   transition-duration: 0.25s;
 }
 

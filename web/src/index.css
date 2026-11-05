@@ -7,7 +7,9 @@
   --nl-green-dim: #1f8a4f;
   --nl-glow: rgb(61 255 143 / 0.55);
   --nl-glow-soft: rgb(61 255 143 / 0.2);
-  --nl-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  /* JetBrains Mono for Latin text; Chakra Petch fills in Thai and Noto Sans SC
+     Simplified Chinese (each loaded only when that language is used). */
+  --nl-font-mono: 'JetBrains Mono', 'Chakra Petch', 'Noto Sans SC', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   color-scheme: dark;
   font-family: var(--nl-font-mono);

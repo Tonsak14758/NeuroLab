@@ -1,0 +1,27 @@
+{
+  "app": {
+    "name": "神经实验室"
+  },
+  "home": {
+    "title": "神经实验室"
+  },
+  "topbar": {
+    "switchLanguage": "切换到 {{language}}",
+    "settings": "设置"
+  },
+  "settings": {
+    "title": "设置",
+    "close": "关闭",
+    "languageSwitch": {
+      "heading": "语言切换",
+      "hint": "点击旗帜可在这两种语言之间切换。",
+      "slot": "语言 {{number}}"
+    }
+  },
+  "intro": {
+    "adding": "> 正在添加噪声…",
+    "sampling": "> 正在采样噪声…",
+    "denoising": "> 正在去噪… 第 {{step}}/{{steps}} 步",
+    "done": "> 完成"
+  }
+}

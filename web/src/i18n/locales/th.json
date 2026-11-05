@@ -1,0 +1,27 @@
+{
+  "app": {
+    "name": "นิวโรแล็บ"
+  },
+  "home": {
+    "title": "นิวโรแล็บ"
+  },
+  "topbar": {
+    "switchLanguage": "เปลี่ยนเป็น {{language}}",
+    "settings": "ตั้งค่า"
+  },
+  "settings": {
+    "title": "ตั้งค่า",
+    "close": "ปิด",
+    "languageSwitch": {
+      "heading": "การสลับภาษา",
+      "hint": "ธงจะสลับระหว่างสองภาษานี้",
+      "slot": "ภาษาที่ {{number}}"
+    }
+  },
+  "intro": {
+    "adding": "> กำลังเพิ่มสัญญาณรบกวน…",
+    "sampling": "> กำลังสุ่มสัญญาณรบกวน…",
+    "denoising": "> กำลังลดสัญญาณรบกวน… ขั้นที่ {{step}}/{{steps}}",
+    "done": "> เสร็จสิ้น"
+  }
+}

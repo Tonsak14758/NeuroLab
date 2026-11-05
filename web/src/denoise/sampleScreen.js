@@ -105,6 +105,8 @@ export async function sampleScreen(root, { budget, noise }) {
 }
 
 async function rasterize(root, width, height, withMedia) {
+  // Images must be loaded to be drawn (fonts are awaited by the caller).
+  await Promise.all(Array.from(root.querySelectorAll('img'), (img) => img.decode().catch(() => {})))
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
@@ -195,26 +197,47 @@ function paintText(ctx, node) {
   ctx.textAlign = 'left'
   if ('letterSpacing' in ctx) ctx.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing
 
-  // Place each word exactly where the browser laid it out.
+  // Place each word exactly where the browser laid it out. Words come from the
+  // browser's own word breaker, so languages without spaces (Thai, Chinese,
+  // Japanese) work too.
+  const lang = el.closest('[lang]')?.getAttribute('lang') || undefined
   const range = document.createRange()
-  const words = /\S+/g
-  let match
-  while ((match = words.exec(text))) {
-    range.setStart(node, match.index)
-    range.setEnd(node, match.index + match[0].length)
+  for (const word of segments(text, lang, 'word')) {
+    if (!word.segment.trim()) continue
+    range.setStart(node, word.index)
+    range.setEnd(node, word.index + word.segment.length)
     const rects = range.getClientRects()
     if (rects.length === 1) {
-      drawWord(ctx, transform(match[0], style.textTransform), rects[0])
+      drawWord(ctx, transform(word.segment, style.textTransform), rects[0])
     } else if (rects.length > 1) {
-      // The word wraps across lines: place each character on its own.
-      for (let i = 0; i < match[0].length; i += 1) {
-        range.setStart(node, match.index + i)
-        range.setEnd(node, match.index + i + 1)
+      // The word wraps across lines: place each character (with its vowel
+      // and tone marks) on its own.
+      for (const char of segments(word.segment, lang, 'grapheme')) {
+        range.setStart(node, word.index + char.index)
+        range.setEnd(node, word.index + char.index + char.segment.length)
         const rect = range.getClientRects()[0]
-        if (rect) drawWord(ctx, transform(match[0][i], style.textTransform), rect)
+        if (rect) drawWord(ctx, transform(char.segment, style.textTransform), rect)
       }
     }
   }
+}
+
+const segmenters = new Map()
+
+// Splits text into words or characters (graphemes), with a simple fallback
+// for browsers without Intl.Segmenter.
+function segments(text, lang, granularity) {
+  if (typeof Intl === 'undefined' || !Intl.Segmenter) {
+    const pattern = granularity === 'word' ? /\S+|\s+/g : /[\s\S]/gu
+    return Array.from(text.matchAll(pattern), (m) => ({ segment: m[0], index: m.index }))
+  }
+  const key = `${lang ?? ''}|${granularity}`
+  let segmenter = segmenters.get(key)
+  if (!segmenter) {
+    segmenter = new Intl.Segmenter(lang, { granularity })
+    segmenters.set(key, segmenter)
+  }
+  return segmenter.segment(text)
 }
 
 function drawWord(ctx, word, rect) {
@@ -235,7 +258,8 @@ function transform(text, mode) {
 }
 
 function paintMedia(ctx, el, rect) {
-  if (el.localName === 'img' && !(el.complete && el.naturalWidth > 0)) return
+  // SVG images may report no natural size; drawImage below fails safely if broken.
+  if (el.localName === 'img' && !el.complete) return
   if (el.localName === 'canvas' && (!el.width || !el.height)) return
   try {
     ctx.drawImage(el, rect.left, rect.top, rect.width, rect.height)

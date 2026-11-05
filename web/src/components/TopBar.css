@@ -1,0 +1,46 @@
+.topbar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.topbar__button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.55);
+  color: var(--nl-green);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.topbar__button:hover {
+  border-color: var(--nl-green);
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.topbar__button:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.topbar__flag {
+  display: block;
+  width: 1.75rem;
+  height: 1.3125rem;
+  border-radius: 0.15rem;
+}
+
+.topbar__icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
