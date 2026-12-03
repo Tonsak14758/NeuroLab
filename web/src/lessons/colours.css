@@ -1,0 +1,97 @@
+/* Colour mapping (colours.js). A piece with data-colours="on" carries every
+   variable's colours as CSS variables (--v-i1, --v-i1-dim, --v-i1-tint, …);
+   each part names its variable with data-var, and gets that variable's
+   colours as --v, --v-dim and --v-tint for its own rules to use. */
+[data-colours='on'] [data-var='i1'] {
+  --v: var(--v-i1);
+  --v-dim: var(--v-i1-dim);
+  --v-tint: var(--v-i1-tint);
+}
+
+[data-colours='on'] [data-var='w1'] {
+  --v: var(--v-w1);
+  --v-dim: var(--v-w1-dim);
+  --v-tint: var(--v-w1-tint);
+}
+
+[data-colours='on'] [data-var='i2'] {
+  --v: var(--v-i2);
+  --v-dim: var(--v-i2-dim);
+  --v-tint: var(--v-i2-tint);
+}
+
+[data-colours='on'] [data-var='w2'] {
+  --v: var(--v-w2);
+  --v-dim: var(--v-w2-dim);
+  --v-tint: var(--v-w2-tint);
+}
+
+[data-colours='on'] [data-var='i3'] {
+  --v: var(--v-i3);
+  --v-dim: var(--v-i3-dim);
+  --v-tint: var(--v-i3-tint);
+}
+
+[data-colours='on'] [data-var='w3'] {
+  --v: var(--v-w3);
+  --v-dim: var(--v-w3-dim);
+  --v-tint: var(--v-w3-tint);
+}
+
+[data-colours='on'] [data-var='b'] {
+  --v: var(--v-b);
+  --v-dim: var(--v-b-dim);
+  --v-tint: var(--v-b-tint);
+}
+
+[data-colours='on'] [data-var='t'] {
+  --v: var(--v-t);
+  --v-dim: var(--v-t-dim);
+  --v-tint: var(--v-t-tint);
+}
+
+[data-colours='on'] [data-var='o'] {
+  --v: var(--v-o);
+  --v-dim: var(--v-o-dim);
+  --v-tint: var(--v-o-tint);
+}
+
+/* The palette button (ColourButton.jsx). */
+.colour-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--nl-green-dim);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.colour-button:hover {
+  color: var(--nl-green);
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.colour-button[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.12);
+  color: var(--nl-green);
+}
+
+.colour-button:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.colour-button svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}

@@ -1,0 +1,86 @@
+/* A calculation with its formula above it (Maths.jsx). One grid: a label
+   column, then a column per term, so each number sits under its symbol. */
+.maths {
+  container-type: inline-size;
+  margin: 0.75rem 0 0;
+}
+
+.maths__grid {
+  display: grid;
+  grid-template-columns: auto repeat(var(--terms), auto);
+  justify-content: start;
+  justify-items: center;
+  align-items: baseline;
+  gap: 0.25rem 0.45rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.maths__row {
+  display: contents;
+}
+
+.maths__label {
+  justify-self: start;
+  padding-right: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--nl-text);
+}
+
+.maths__symbol {
+  color: var(--nl-green-dim);
+}
+
+.maths__value {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+/* Colour mapping: a variable's symbol and its numbers in its colour (colours.css). */
+.maths[data-colours='on'] .maths__symbol[data-var],
+.maths[data-colours='on'] .maths__value[data-var] {
+  color: var(--v);
+}
+
+.maths__legend {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+/* No labels: no label column. */
+.maths__grid:not([data-labels]) {
+  grid-template-columns: repeat(var(--terms), auto);
+}
+
+.maths__grid:not([data-labels]) .maths__label {
+  display: none;
+}
+
+/* Narrow: each label on its own line, above its numbers, and smaller type so
+   a whole line fits (13 terms on a phone). */
+@container (max-width: 30rem) {
+  .maths__grid {
+    grid-template-columns: repeat(var(--terms), auto);
+    column-gap: 0.3rem;
+    font-size: 0.8rem;
+  }
+
+  .maths__corner {
+    display: none;
+  }
+
+  .maths__label {
+    grid-column: 1 / -1;
+    padding: 0.35rem 0 0;
+  }
+}
+
+@container (max-width: 20rem) {
+  .maths__grid {
+    column-gap: 0.2rem;
+    font-size: 0.72rem;
+  }
+}

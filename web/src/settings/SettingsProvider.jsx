@@ -25,9 +25,11 @@ export default function SettingsProvider({ children }) {
   )
 
   const setLanguageSlot = useCallback(
-    (index, code) => update(applySlotChange(settings, index, code)),
+    (index, code) => update({ ...settings, ...applySlotChange(settings, index, code) }),
     [settings, update],
   )
+
+  const setColourMapping = useCallback((on) => setSettings((now) => ({ ...now, colourMapping: Boolean(on) })), [])
 
   const value = useMemo(() => {
     const [first, second] = settings.languageSlots
@@ -36,8 +38,9 @@ export default function SettingsProvider({ children }) {
       nextLanguage: settings.language === first ? second : first,
       setLanguage,
       setLanguageSlot,
+      setColourMapping,
     }
-  }, [settings, setLanguage, setLanguageSlot])
+  }, [settings, setLanguage, setLanguageSlot, setColourMapping])
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
 }

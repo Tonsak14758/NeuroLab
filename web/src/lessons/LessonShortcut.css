@@ -1,0 +1,73 @@
+/* Words in lesson text that open an interactive piece in a popup
+   (LessonShortcut.jsx). The dashed line is a border rather than an underline,
+   so the intro animation draws it too. */
+.lesson-shortcut {
+  display: inline-block;
+  padding: 0;
+  border: none;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  color: var(--nl-green);
+  font: inherit;
+  line-height: 1.25;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+.lesson-shortcut:hover {
+  border-bottom-style: solid;
+  text-shadow: 0 0 0.5rem var(--nl-glow-soft);
+}
+
+.lesson-shortcut:focus-visible {
+  border-radius: 0.15rem;
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.lesson-shortcut__icon {
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.3em;
+  vertical-align: -0.05em;
+}
+
+/* The popup: wide enough for each piece's wide layout, and on small screens it
+   scrolls inside, keeping the title and the close button in view. */
+.dialog.dialog--widget {
+  width: min(48rem, calc(100vw - 2rem));
+  max-height: none;
+  overflow: visible;
+}
+
+.dialog--widget .dialog__panel {
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Sticky inside the panel. Browsers measure a sticky box's top from inside the
+   panel's padding, so -1.25rem (the padding) keeps it at its own place. */
+.dialog--widget .dialog__header {
+  position: sticky;
+  top: -1.25rem;
+  z-index: 1;
+  gap: 1rem;
+  margin: -1.25rem -1.25rem 0.25rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+  background: var(--nl-bg);
+}
+
+.dialog--widget .dialog__close {
+  flex: none;
+}
+
+/* The header shows the piece's title, so the piece doesn't repeat it. */
+.lesson-popup .lesson-widget__title {
+  display: none;
+}
+
+.lesson-popup > * {
+  margin-top: 0;
+}

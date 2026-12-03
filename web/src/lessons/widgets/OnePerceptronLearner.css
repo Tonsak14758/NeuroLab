@@ -1,0 +1,451 @@
+/* Lesson 1, Learning: one perceptron learns by itself (OnePerceptronLearner.jsx). */
+.solo {
+  container-type: inline-size;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 1px dashed var(--nl-green-dim);
+  border-radius: 0.6rem;
+}
+
+.solo__caption {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.solo__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.solo__intro {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--nl-text);
+}
+
+.solo__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* AND | OR | Only I1 | XOR, and the palette button on the right. */
+.solo__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.solo__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.solo__presets button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.solo__presets button[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.12);
+  color: var(--nl-green);
+  font-weight: 700;
+}
+
+.solo__presets button:hover,
+.solo__target:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.solo button:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+/* One column when narrow; the network and the chart beside the table when wide. */
+.solo__body {
+  display: grid;
+  gap: 1.2rem;
+}
+
+@container (min-width: 40rem) {
+  .solo__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* The four rows, the one it checks next marked. */
+.solo__table {
+  width: 100%;
+  max-width: 20rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--nl-text);
+}
+
+.solo__table th {
+  padding: 0.25rem 0.25rem 0.4rem;
+  border-bottom: 1px solid var(--nl-green-dim);
+  font-weight: 700;
+  color: var(--nl-green-dim);
+}
+
+.solo__table td {
+  padding: 0.2rem 0.25rem;
+}
+
+/* Tapping a row chooses it (Test it's switches follow). */
+.solo__table tbody tr {
+  cursor: pointer;
+}
+
+.solo__table tbody tr[data-next] {
+  background: rgb(61 255 143 / 0.1);
+  outline: 1px solid var(--nl-green-dim);
+}
+
+.solo__pointer {
+  width: 1rem;
+  color: var(--nl-green);
+}
+
+.solo__target {
+  min-width: 2.25rem;
+  min-height: 1.9rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.35rem;
+  background: #000;
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.solo__target[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.15);
+  color: var(--nl-green);
+}
+
+.solo__mark {
+  font-weight: 700;
+}
+
+.solo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.solo__controls .nl-button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.solo__progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.85rem;
+  color: var(--nl-text);
+}
+
+.solo__round {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.solo__right[data-solved] {
+  font-weight: 700;
+  color: #ffd84d;
+}
+
+.solo__status {
+  max-width: 24rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--nl-text);
+}
+
+/* The chart of the four cases, under the progress (where the 3-to-1 has its loss chart). */
+.solo__chart {
+  max-width: 20rem;
+  margin-top: 0.9rem;
+}
+
+/* Test it, at the top of the right-hand side as in the 3-to-1: two switches,
+   the sum with the numbers it has now, and whether its Output is what the
+   table wants. */
+.solo__test {
+  max-width: 26rem;
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 0.8rem 0.8rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+}
+
+.solo__test-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+.solo__switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.6rem 0 0.2rem;
+}
+
+.solo__switch {
+  min-width: 4.2rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.6);
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.solo__switch[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.1);
+  color: var(--nl-green);
+}
+
+.solo__switch:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.solo__answer {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--nl-text);
+}
+
+.solo__says {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The weight bars and the learning rate. The bars move as it learns; after
+   each value, smaller, how much the last check changed it ("0.5 ▲ +0.5"). */
+.solo__slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--nl-text);
+}
+
+.solo__slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 1.6rem;
+  accent-color: var(--nl-green);
+}
+
+.solo__slider input:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.solo__slider-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.solo__change {
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.solo__rate {
+  max-width: 20rem;
+  margin-top: 0.8rem;
+}
+
+.solo__rate-note {
+  max-width: 20rem;
+  margin: 0.3rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+.solo__weights {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 24rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.8rem 0.8rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+}
+
+.solo__weights legend {
+  padding: 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+/* The network: nodes and weight labels placed in % over the lines. */
+.solo__network {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 2.1;
+  margin-bottom: 1rem;
+}
+
+.solo__network svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.solo__node,
+.solo__weight {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.solo__node {
+  display: grid;
+  justify-items: center;
+  gap: 0.05rem;
+  padding: 0.3rem 0.45rem;
+  border: 1.5px solid var(--nl-green-dim);
+  border-radius: 0.55rem;
+  background: var(--nl-bg);
+  color: var(--nl-text);
+}
+
+.solo__node--input {
+  min-width: 2.4rem;
+}
+
+.solo__node[data-on] {
+  border-color: var(--nl-green);
+}
+
+.solo__node--perceptron {
+  min-width: 4.6rem;
+  border-color: var(--nl-green);
+}
+
+.solo__node-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.solo__node-bias,
+.solo__node-total {
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.solo__node-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.solo__weight {
+  padding: 0 0.2rem;
+  background: var(--nl-bg);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  color: var(--nl-text);
+}
+
+/* The working for the row it checks next. */
+.solo__working {
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgb(31 138 79 / 0.6);
+}
+
+.solo__heading {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+/* Colour mapping (the palette button; ../colours.css gives --v). */
+.solo[data-colours='on'] .solo__table [data-var],
+.solo[data-colours='on'] .solo__node [data-var],
+.solo[data-colours='on'] .solo__node--input[data-var] .solo__node-name,
+.solo[data-colours='on'] .solo__node--input[data-var] .solo__node-value,
+.solo[data-colours='on'] .solo__node--output[data-var] .solo__node-name,
+.solo[data-colours='on'] .solo__node--output[data-var] .solo__node-value,
+.solo[data-colours='on'] .solo__weight[data-var],
+.solo[data-colours='on'] .solo__slider[data-var],
+.solo[data-colours='on'] .solo__slider[data-var] .solo__slider-value {
+  color: var(--v);
+}
+
+.solo[data-colours='on'] .solo__slider[data-var] input {
+  accent-color: var(--v);
+}
+
+.solo[data-colours='on'] .solo__switch[data-var] {
+  border-color: var(--v-dim);
+  color: var(--v-dim);
+}
+
+.solo[data-colours='on'] .solo__switch[data-var][aria-pressed='true'] {
+  border-color: var(--v);
+  background: var(--v-tint);
+  color: var(--v);
+}
+
+.solo[data-colours='on'] .solo__answer [data-var] {
+  color: var(--v);
+}
+
+.solo[data-colours='on'] .solo__node--input[data-var] {
+  border-color: var(--v-dim);
+}
+
+.solo[data-colours='on'] .solo__node--input[data-var][data-on] {
+  border-color: var(--v);
+  background: var(--v-tint);
+}

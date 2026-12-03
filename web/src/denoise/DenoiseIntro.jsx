@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import { DenoiseContext } from './context.js'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { AnimatingContext, DenoiseContext } from './context.js'
+import { usableDuringAnimation } from './duringAnimation.js'
 import { createDenoiseEngine } from './engine.js'
 import { noiseParticles, particleBudget, sampleScreen, viewportSize } from './sampleScreen.js'
 import './denoise.css'
@@ -7,6 +8,10 @@ import './denoise.css'
 // Clicking these never replays the intro.
 const INTERACTIVE =
   'a, button, input, select, textarea, label, summary, [role="button"], [contenteditable="true"], [data-denoise-no-replay]'
+
+// While the page animates, these events are stopped before they reach a
+// control, unless duringAnimation.js lets that control work.
+const GUARDED_EVENTS = ['pointerdown', 'mousedown', 'click', 'dblclick', 'auxclick', 'keydown', 'beforeinput', 'submit']
 
 // After starting a dissolve, wait this long before changing the page, so the
 // old page has faded out first (the CSS fade takes 0.25 s).
@@ -26,18 +31,53 @@ const defaultStatusText = (status) => DEFAULT_STATUS[status.key]?.(status) ?? ''
  * Afterwards, moving the pointer adds noise locally and clicking replays it.
  *
  * Content inside can call useDenoise().transition(change) to apply a change
- * (such as a new language) behind a dissolve: noise in, change, denoise out.
- * statusText({ key, step, steps }) words the status line, e.g. per language.
+ * (such as a new language or page) behind a dissolve: noise in, change,
+ * denoise out. statusText({ key, step, steps }) words the status line, e.g.
+ * per language. ambient={false} turns off the pointer noise and
+ * click-to-replay, for pages people read and work on.
+ *
+ * While anything animates, controls wait unless duringAnimation.js lets them
+ * work; useAnimating() tells components when that is.
  */
-export default function DenoiseIntro({ children, steps = 50, showStatus = true, statusText = defaultStatusText }) {
+export default function DenoiseIntro({
+  children,
+  steps = 50,
+  showStatus = true,
+  statusText = defaultStatusText,
+  ambient = true,
+}) {
   const wrapRef = useRef(null)
   const contentRef = useRef(null)
   const canvasRef = useRef(null)
   const statusRef = useRef(null)
-  const controlsRef = useRef(null) // { engine, resample, fail } while running
+  const controlsRef = useRef(null) // { engine, resample, fail, later } while running
   const statusTextRef = useRef(statusText)
   const lastStatusRef = useRef(null)
   const busyRef = useRef(false)
+  const ambientRef = useRef(ambient)
+  const queueRef = useRef(Promise.resolve()) // transitions run one after another
+  const animatingRef = useRef(true) // the page opens with the intro
+  const [animating, setAnimating] = useState(true)
+
+  // While the page animates, stop clicks, taps and keys on every control that
+  // duringAnimation.js doesn't let work. Tab and browser shortcuts still work.
+  useEffect(() => {
+    const guard = (event) => {
+      if (!animatingRef.current || usableDuringAnimation(event.target)) return
+      if (event.type === 'keydown' && (event.key === 'Tab' || event.ctrlKey || event.metaKey)) return
+      event.preventDefault()
+      event.stopPropagation()
+    }
+    for (const type of GUARDED_EVENTS) window.addEventListener(type, guard, true)
+    return () => {
+      for (const type of GUARDED_EVENTS) window.removeEventListener(type, guard, true)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    ambientRef.current = ambient
+    if (!ambient) controlsRef.current?.engine.pointerLeave()
+  }, [ambient])
 
   // Keep the latest wording, and reword the visible status line (e.g. after a language change).
   useLayoutEffect(() => {
@@ -53,6 +93,9 @@ export default function DenoiseIntro({ children, steps = 50, showStatus = true, 
     const canvas = canvasRef.current
     const setPhase = (phase) => {
       wrap.dataset.phase = phase
+      // Every phase but idle animates; static means there's no animation at all.
+      animatingRef.current = phase !== 'idle' && phase !== 'static'
+      setAnimating(animatingRef.current)
     }
     const showStatusLine = (status) => {
       lastStatusRef.current = status
@@ -107,30 +150,34 @@ export default function DenoiseIntro({ children, steps = 50, showStatus = true, 
       return true
     }
     const refresh = () => resample().catch(fail)
+    let timer = 0
+    const later = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(refresh, 180)
+    }
 
     // Show noise straight away; the engine holds it until the page is sampled.
     fit()
     engine.setParticles({ ...noiseParticles(budget), ready: false })
     engine.play({ freezeAt: debugFreezeTime() })
     refresh()
-    controlsRef.current = { engine, resample, fail }
+    controlsRef.current = { engine, resample, fail, later }
 
-    let timer = 0
-    const later = () => {
-      window.clearTimeout(timer)
-      timer = window.setTimeout(refresh, 180)
-    }
     const onResize = () => {
       fit()
       later()
     }
-    const onMove = (event) => engine.pointer(event.clientX, event.clientY)
-    const onDown = (event) => engine.pointer(event.clientX, event.clientY, { snap: true })
+    const onMove = (event) => {
+      if (ambientRef.current) engine.pointer(event.clientX, event.clientY)
+    }
+    const onDown = (event) => {
+      if (ambientRef.current) engine.pointer(event.clientX, event.clientY, { snap: true })
+    }
     const onOut = (event) => {
       if (!event.relatedTarget) engine.pointerLeave()
     }
     const onClick = (event) => {
-      if (!engine.isIdle || busyRef.current || event.target.closest(INTERACTIVE)) return
+      if (!ambientRef.current || !engine.isIdle || busyRef.current || event.target.closest(INTERACTIVE)) return
       engine.play({ fromCurrent: true })
     }
 
@@ -152,41 +199,54 @@ export default function DenoiseIntro({ children, steps = 50, showStatus = true, 
   }, [steps])
 
   // Dissolve into noise, apply the change, then denoise into the new page.
-  // `change` may be async (e.g. load fonts first); the noise holds until it's done.
-  const transition = useCallback(async (change) => {
-    if (busyRef.current) return
-    const controls = controlsRef.current
-    if (!controls || !controls.engine.isIdle) {
-      // No animation (reduced motion, no WebGL) or the intro is still playing:
-      // apply the change and refresh the particles.
-      await change()
-      if (controls) controls.resample().catch(controls.fail)
-      return
-    }
-    busyRef.current = true
-    try {
-      controls.engine.play({ fromCurrent: true, waitForTargets: true })
-      await new Promise((resolve) => window.setTimeout(resolve, FADE_OUT_MS))
-      await change()
-      await controls.resample()
-    } catch {
-      controls.fail()
-    } finally {
-      busyRef.current = false
-    }
+  // `change` may be async (e.g. load fonts first); the noise holds until it's
+  // done. A transition asked for while another runs waits its turn, then
+  // joins the animation that's still playing.
+  const transition = useCallback((change) => {
+    const run = queueRef.current.then(async () => {
+      const controls = controlsRef.current
+      if (!controls || !controls.engine.isIdle) {
+        // No animation (reduced motion, no WebGL), or one is still playing:
+        // apply the change and let the animation settle into the new page.
+        await change()
+        if (controls) await controls.resample().catch(controls.fail)
+        return
+      }
+      busyRef.current = true
+      try {
+        controls.engine.play({ fromCurrent: true, waitForTargets: true })
+        await new Promise((resolve) => window.setTimeout(resolve, FADE_OUT_MS))
+        await change()
+        await controls.resample()
+      } catch {
+        controls.fail()
+      } finally {
+        busyRef.current = false
+      }
+    })
+    queueRef.current = run.catch(() => {})
+    return run
   }, [])
 
-  const api = useMemo(() => ({ transition }), [transition])
+  // Re-samples after the page changed without a transition (the browser's
+  // Back button, a panel opening), so the next dissolve starts from what's shown.
+  const refresh = useCallback(() => {
+    if (!busyRef.current) controlsRef.current?.later()
+  }, [])
+
+  const api = useMemo(() => ({ transition, refresh }), [transition, refresh])
 
   return (
     <DenoiseContext.Provider value={api}>
-      <div ref={wrapRef} className="denoise" data-phase="loading">
-        <div ref={contentRef} className="denoise__content">
-          {children}
+      <AnimatingContext.Provider value={animating}>
+        <div ref={wrapRef} className="denoise" data-phase="loading">
+          <div ref={contentRef} className="denoise__content">
+            {children}
+          </div>
+          <canvas ref={canvasRef} className="denoise__canvas" aria-hidden="true" />
+          {showStatus && <p ref={statusRef} className="denoise__status" aria-hidden="true" />}
         </div>
-        <canvas ref={canvasRef} className="denoise__canvas" aria-hidden="true" />
-        {showStatus && <p ref={statusRef} className="denoise__status" aria-hidden="true" />}
-      </div>
+      </AnimatingContext.Provider>
     </DenoiseContext.Provider>
   )
 }

@@ -19,7 +19,9 @@ export function loadSettings() {
       ? [...slots]
       : [...DEFAULT_SLOTS]
   const language = languageSlots.includes(saved?.language) ? saved.language : languageSlots[0]
-  return { languageSlots, language }
+  // Colour mapping in lessons (lessons/colours.js): off until it's turned on.
+  const colourMapping = saved?.colourMapping === true
+  return { languageSlots, language, colourMapping }
 }
 
 export function saveSettings(settings) {

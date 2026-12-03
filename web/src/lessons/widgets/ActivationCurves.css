@@ -1,0 +1,187 @@
+/* Lesson 1, Activation functions: step, sigmoid and ReLU (ActivationCurves.jsx). */
+.curves {
+  container-type: inline-size;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 1px dashed var(--nl-green-dim);
+  border-radius: 0.6rem;
+}
+
+.curves__caption {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.curves__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.curves__hint {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+/* Step | Sigmoid | ReLU, and the palette button on the right. */
+.curves__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.curves__functions {
+  display: inline-flex;
+  max-width: 100%;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.curves__functions button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: none;
+  background: transparent;
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.curves__functions button + button {
+  border-left: 1px solid var(--nl-green-dim);
+}
+
+.curves__functions button[aria-pressed='true'] {
+  background: rgb(61 255 143 / 0.12);
+  color: var(--nl-green);
+  font-weight: 700;
+}
+
+.curves__functions button:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.curves__functions button:focus-visible,
+.curves__slider input:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+/* ReLU's full name, while ReLU is picked. */
+.curves__name {
+  margin: 0 0 0.7rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--nl-text);
+}
+
+/* The chart: labels are HTML over the drawing, placed in % of it. */
+.curves__plot {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.curves__plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.curves__tick,
+.curves__axis,
+.curves__value {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.7rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.curves__tick {
+  color: var(--nl-green-dim);
+}
+
+.curves__axis {
+  color: var(--nl-text);
+}
+
+.curves__axis--t {
+  transform: translate(-100%, -50%);
+}
+
+.curves__axis--output {
+  transform: translate(0, -50%);
+}
+
+.curves__value {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.curves__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--nl-text);
+}
+
+.curves__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.curves__swatch {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* The total, T. */
+.curves__slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.75rem;
+  max-width: 34rem;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--nl-text);
+}
+
+.curves__slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 1.75rem;
+  accent-color: var(--nl-green);
+}
+
+.curves__slider-value {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+/* Colour mapping: T white, the Output green (../colours.css gives --v). */
+.curves[data-colours='on'] .curves__axis[data-var],
+.curves[data-colours='on'] .curves__value[data-var],
+.curves[data-colours='on'] .curves__slider[data-var],
+.curves[data-colours='on'] .curves__slider[data-var] .curves__slider-value {
+  color: var(--v);
+}
+
+.curves[data-colours='on'] .curves__slider[data-var] input {
+  accent-color: var(--v);
+}

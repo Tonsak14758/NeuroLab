@@ -1,0 +1,274 @@
+/* Lesson 1, History: a real neuron and a perceptron, side by side. */
+.compare {
+  container-type: inline-size;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 1px dashed var(--nl-green-dim);
+  border-radius: 0.6rem;
+}
+
+/* The title, and the hint button at the top right. */
+.compare__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.compare__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.compare__hint {
+  margin: 0.25rem 0 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+/* The two signals, shared by both drawings. */
+.compare__signals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.compare__signal {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.6);
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.compare__signal[aria-pressed='true'] {
+  border-color: var(--pair-inputs);
+  background: var(--pair-inputs-tint);
+  color: var(--pair-inputs);
+}
+
+.compare__signal-state {
+  font-weight: 700;
+}
+
+/* The two drawings: side by side when there's room, one above the other below. */
+.compare__sides {
+  display: grid;
+  gap: 1rem;
+}
+
+@container (min-width: 38rem) {
+  .compare__sides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.compare__side {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+}
+
+.compare__name {
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.compare__drawing {
+  position: relative;
+  aspect-ratio: 300 / 160;
+}
+
+.compare__drawing svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.compare__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(0.6rem, 3.6cqi, 0.8rem);
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.compare__small {
+  font-size: clamp(0.55rem, 3cqi, 0.7rem);
+}
+
+.compare__value {
+  font-size: clamp(0.8rem, 5cqi, 1.1rem);
+  font-weight: 700;
+}
+
+.compare__status {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--nl-text);
+}
+
+.compare__time {
+  margin-top: 0.4rem;
+  transition: opacity 0.2s ease;
+}
+
+.compare__time-name {
+  font-size: 0.7rem;
+  color: var(--nl-green-dim);
+}
+
+.compare__time svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The matching pairs, each in its own colour. */
+.compare__pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+}
+
+.compare__pair {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--edge);
+  border-radius: 1.25rem;
+  background: transparent;
+  color: var(--colour);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.compare__pair[data-pair='inputs'] {
+  --colour: var(--pair-inputs);
+  --edge: var(--pair-inputs-edge);
+  --tint: var(--pair-inputs-tint);
+}
+
+.compare__pair[data-pair='weights'] {
+  --colour: var(--pair-weights);
+  --edge: var(--pair-weights-edge);
+  --tint: var(--pair-weights-tint);
+}
+
+.compare__pair[data-pair='total'] {
+  --colour: var(--pair-total);
+  --edge: var(--pair-total-edge);
+  --tint: var(--pair-total-tint);
+}
+
+.compare__pair[data-pair='bias'] {
+  --colour: var(--pair-bias);
+  --edge: var(--pair-bias-edge);
+  --tint: var(--pair-bias-tint);
+}
+
+.compare__pair[data-pair='output'] {
+  --colour: var(--pair-output);
+  --edge: var(--pair-output-edge);
+  --tint: var(--pair-output-tint);
+}
+
+.compare__pair[aria-pressed='true'] {
+  border-color: var(--colour);
+  background: var(--tint);
+}
+
+.compare__signal:hover,
+.compare__pair:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.compare__signal:focus-visible,
+.compare__pair:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.compare__explain {
+  min-height: 3.2em;
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--nl-text);
+}
+
+/* Signals running in, pulses running out, and the pulses over time. The
+   pulses on the axon and the spikes on the strip share one loop (see PULSES
+   in NeuronCompare.jsx), so each pulse sets off as its spike appears. */
+.compare__flow {
+  animation: compare-along 1.4s linear infinite;
+}
+
+.compare__pulse {
+  animation: compare-pulse var(--duration) linear infinite;
+}
+
+.compare__spikes {
+  animation: compare-spikes var(--duration) linear infinite;
+}
+
+@keyframes compare-along {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes compare-pulse {
+  from {
+    stroke-dashoffset: var(--from);
+  }
+
+  to {
+    stroke-dashoffset: var(--to);
+  }
+}
+
+@keyframes compare-spikes {
+  to {
+    transform: translateX(calc(-1 * var(--loop)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compare__flow,
+  .compare__pulse,
+  .compare__spikes {
+    animation: none;
+  }
+
+  .compare__label,
+  .compare__time,
+  .compare__signal,
+  .compare__pair {
+    transition: none;
+  }
+}
