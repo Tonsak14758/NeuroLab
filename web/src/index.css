@@ -7,6 +7,8 @@
   --nl-green-dim: #1f8a4f;
   --nl-glow: rgb(61 255 143 / 0.55);
   --nl-glow-soft: rgb(61 255 143 / 0.2);
+  --nl-red: #ff6b6b;
+  --nl-text: #b4f1cd; /* long reading text, e.g. lessons */
   /* JetBrains Mono for Latin text; Chakra Petch fills in Thai and Noto Sans SC
      Simplified Chinese (each loaded only when that language is used). */
   --nl-font-mono: 'JetBrains Mono', 'Chakra Petch', 'Noto Sans SC', ui-monospace, 'Cascadia Code', Consolas, monospace;
@@ -27,7 +29,49 @@
 body {
   margin: 0;
   min-height: 100svh;
+  -webkit-tap-highlight-color: transparent; /* no blue flash on phones; controls show their own states */
   background: radial-gradient(ellipse at 50% 45%, var(--nl-bg-glow) 0%, var(--nl-bg) 65%);
+}
+
+/* Buttons: a green outline that glows on hover. --primary is the main action. */
+.nl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.55);
+  color: var(--nl-green);
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-decoration: none; /* also used on links */
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nl-button--primary {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.1);
+}
+
+.nl-button:hover:not(:disabled) {
+  border-color: var(--nl-green);
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.nl-button:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.nl-button:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 
 /* Faint scanlines for the terminal look. */

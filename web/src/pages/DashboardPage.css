@@ -1,0 +1,113 @@
+.dashboard {
+  min-height: 100svh;
+  padding: 1rem 1rem 3rem;
+}
+
+/* The flag and gear sit fixed in the top-right corner, so keep clear of them. */
+.dashboard__header {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-right: 7rem;
+}
+
+.dashboard__home {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--nl-green);
+  text-decoration: none;
+  text-shadow: 0 0 0.3em var(--nl-glow-soft);
+}
+
+.dashboard__home:hover {
+  text-shadow: 0 0 0.4em var(--nl-glow);
+}
+
+/* Parent tabs: a row across the top, the selected one underlined. */
+.dashboard__parents {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--nl-green-dim);
+  overflow-x: auto;
+}
+
+.dashboard__parent {
+  margin-bottom: -1px;
+  padding: 0.6rem 1rem;
+  border-bottom: 2px solid transparent;
+  color: var(--nl-green-dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dashboard__parent[aria-current] {
+  border-bottom-color: var(--nl-green);
+  color: var(--nl-green);
+}
+
+.dashboard__body {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Child tabs: a column down the left, the selected one outlined. */
+.dashboard__children {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dashboard__child {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  color: var(--nl-green-dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dashboard__child[aria-current] {
+  border-color: var(--nl-green-dim);
+  background: rgb(61 255 143 / 0.08);
+  color: var(--nl-green);
+}
+
+.dashboard__parent:hover,
+.dashboard__child:hover {
+  color: var(--nl-green);
+}
+
+.dashboard__home:focus-visible,
+.dashboard__parent:focus-visible,
+.dashboard__child:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+  border-radius: 0.3rem;
+}
+
+/* Uses the full width; each tab keeps its own text to a readable width. */
+.dashboard__content {
+  min-width: 0;
+}
+
+.dashboard__title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+/* Phones: the child tabs become a row under the parent tabs, wrapping onto a
+   second line rather than hiding a tab off the screen. */
+@media (max-width: 40rem) {
+  .dashboard__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .dashboard__children {
+    flex-flow: row wrap;
+  }
+}

@@ -1,0 +1,429 @@
+/* Learning > a group: the list of its lessons. */
+.topics__intro {
+  margin: -0.5rem 0 1.25rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+/* As many columns as fit, in reading order: one on phones, several on wide screens. */
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topics > li {
+  display: flex;
+}
+
+.topics__link {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.6rem;
+  background: rgb(0 0 0 / 0.55);
+  color: var(--nl-green);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.topics__link:hover {
+  border-color: var(--nl-green);
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.topics__number {
+  min-width: 1.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--nl-green-dim);
+}
+
+.topics__text {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.topics__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.topics__summary {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+/* One lesson. */
+.lesson__back {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
+
+.lesson__back a {
+  color: var(--nl-green-dim);
+  text-decoration: none;
+}
+
+.lesson__back a:hover {
+  color: var(--nl-green);
+}
+
+.lesson__number {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  color: var(--nl-green-dim);
+}
+
+.lesson__title {
+  margin-bottom: 0.4rem;
+}
+
+.lesson__summary {
+  max-width: 46rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+/* The lesson's topics: tabs across, the open one underlined, a little
+   tighter on phones so all four fit. */
+/* The topic tabs. On a narrow phone, a tab that doesn't fit goes onto a
+   second line rather than out of sight. */
+.lesson__topics {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 0.85rem;
+  border-bottom: 1px solid var(--nl-green-dim);
+}
+
+.lesson__topic {
+  flex: none;
+  margin-bottom: -1px;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  color: var(--nl-green-dim);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lesson__topic[aria-current] {
+  border-bottom-color: var(--nl-green);
+  color: var(--nl-green);
+}
+
+@container (max-width: 27rem) {
+  .lesson__topic {
+    padding: 0.55rem 0.35rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* The open topic's subtopics: numbered, the open one filled in. Every title
+   shows when they all fit on one line; otherwise only the open page's does
+   (LessonPage measures, see useFitTitles). On narrow screens they show only
+   their numbers; the page's heading names the open one. */
+.lesson__subtopics {
+  container-type: inline-size;
+  margin: 0 0 0.85rem;
+}
+
+.lesson__subtopic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson__subtopic-list > li {
+  display: flex;
+  min-width: 0;
+}
+
+.lesson__subtopic {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--nl-green-dim);
+  text-decoration: none;
+}
+
+.lesson__subtopic-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lesson__subtopic-title {
+  min-width: 0;
+}
+
+.lesson__subtopic[aria-current] {
+  border-color: var(--nl-green-dim);
+  background: rgb(61 255 143 / 0.08);
+  color: var(--nl-green);
+}
+
+.lesson__subtopic[aria-current] .lesson__subtopic-number {
+  background: var(--nl-green);
+  color: var(--nl-bg);
+}
+
+/* "all": every title on one line, nothing shrunk, so the row can tell whether they fit. */
+.lesson__subtopic-list[data-titles='all'] {
+  flex-wrap: nowrap;
+}
+
+.lesson__subtopic-list[data-titles='all'] > li {
+  flex: none;
+}
+
+.lesson__subtopic-list[data-titles='all'] .lesson__subtopic-title {
+  white-space: nowrap;
+}
+
+/* "open": the numbers, and the open page's title beside its number. */
+.lesson__subtopic-list[data-titles='open'] .lesson__subtopic:not([aria-current]) {
+  padding-right: 0.4rem;
+}
+
+.lesson__subtopic-list[data-titles='open'] .lesson__subtopic:not([aria-current]) .lesson__subtopic-title {
+  display: none;
+}
+
+@container (max-width: 46rem) {
+  .lesson__subtopic {
+    padding-right: 0.4rem;
+  }
+
+  .lesson__subtopic-title {
+    display: none;
+  }
+}
+
+.lesson__topic:hover,
+.lesson__subtopic:hover {
+  color: var(--nl-green);
+}
+
+.lesson__topic:focus-visible,
+.lesson__subtopic:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+  border-radius: 0.3rem;
+}
+
+.lesson__subtopic:focus-visible {
+  border-radius: 1.25rem;
+}
+
+.lesson__part {
+  container-type: inline-size; /* so its text can lay out by the part's own width */
+  margin-bottom: 0.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.6rem;
+  background: rgb(0 0 0 / 0.55);
+}
+
+/* A part's heading, with the read-aloud button at the right. */
+.lesson__part-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.4rem;
+}
+
+.lesson__part-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Focus lands here after Previous or Next; it isn't something to click. */
+.lesson__part-title:focus {
+  outline: none;
+}
+
+.lesson__read {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--nl-green-dim);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.lesson__read:hover {
+  color: var(--nl-green);
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.lesson__read[data-reading] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.12);
+  color: var(--nl-green);
+}
+
+.lesson__read:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.lesson__read svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.lesson__read-status {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  text-align: right;
+  color: var(--nl-red);
+}
+
+.lesson__soon {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--nl-green-dim);
+}
+
+/* A summary page's link to the page it sums up. */
+.lesson__full {
+  max-width: 46rem;
+  margin: 1.1rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px dashed rgb(31 138 79 / 0.6);
+  font-size: 0.9rem;
+}
+
+/* Lesson text (LessonText.jsx): a softer green for comfortable reading, key
+   words bright, and never wider than about 75 characters. */
+.lesson-text__paragraph,
+.lesson-text__list {
+  max-width: 46rem;
+  margin: 0.75rem 0 0;
+  line-height: 1.65;
+  color: var(--nl-text);
+}
+
+.lesson-text__maths {
+  max-width: 46rem;
+}
+
+/* Wide parts: the text on the left, interactive pieces beside it on the right.
+   Narrower parts keep them in reading order, under the text they belong to. */
+@container (min-width: 60rem) {
+  .lesson-text {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) minmax(24rem, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .lesson-text > * {
+    grid-column: 1;
+  }
+
+  /* The right-hand column, from the top. A second diagram on the page (the
+     Learning page has two) sits under the first: each spans its own rows. */
+  .lesson-text > .lesson-text__widget {
+    grid-column: 2;
+    grid-row: 1 / span 30;
+  }
+
+  .lesson-text > .lesson-text__widget ~ .lesson-text__widget {
+    grid-row: 31 / span 30;
+  }
+
+  .lesson-text__widget > :first-child {
+    margin-top: 0.75rem;
+  }
+}
+
+.lesson-text__list {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-text__item {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.lesson-text__bullet {
+  color: var(--nl-green-dim);
+}
+
+.lesson-text__paragraph strong,
+.lesson-text__list strong {
+  color: var(--nl-green);
+}
+
+/* The paragraph or bullet point being read aloud. The spread shadow widens the
+   highlight without moving the text. */
+.lesson-text [data-reading] {
+  border-radius: 0.2rem;
+  background: rgb(61 255 143 / 0.1);
+  box-shadow: 0 0 0 0.3rem rgb(61 255 143 / 0.1);
+  color: var(--nl-green);
+}
+
+.lesson__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Buttons lay out the arrow and the words as separate pieces, so space them with a gap. */
+.lesson__steps .nl-button {
+  gap: 0.6em;
+}
+
+.lesson__next {
+  margin-left: auto;
+}
+
+.topics__link:focus-visible,
+.lesson__back a:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+  border-radius: 0.3rem;
+}

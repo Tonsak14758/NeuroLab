@@ -1,0 +1,411 @@
+/* Lesson 1, Multi-layer perceptrons: the staircase light (XorLayers.jsx). */
+.xor {
+  container-type: inline-size;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 1px dashed var(--nl-green-dim);
+  border-radius: 0.6rem;
+}
+
+.xor__caption {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.xor__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.xor__hint {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+/* One perceptron | Two layers, and the palette button on the right. */
+.xor__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.xor__modes {
+  display: inline-flex;
+  max-width: 100%;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.xor__modes button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: none;
+  background: transparent;
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.xor__modes button + button {
+  border-left: 1px solid var(--nl-green-dim);
+}
+
+.xor__modes button[aria-pressed='true'] {
+  background: rgb(61 255 143 / 0.12);
+  color: var(--nl-green);
+  font-weight: 700;
+}
+
+/* The two switches, and the light they control. */
+.xor__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.xor__switch {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.6);
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.xor__switch[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.1);
+  color: var(--nl-green);
+}
+
+.xor__switch-state {
+  font-weight: 700;
+}
+
+.xor__light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--nl-text);
+}
+
+.xor__bulb {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.xor__light-state {
+  font-weight: 700;
+}
+
+.xor__light[data-on] .xor__light-state {
+  color: #ffd84d;
+}
+
+.xor__should {
+  color: var(--nl-red);
+}
+
+/* "Set to the example": after the light, or on a line of its own when narrow. */
+.xor__example {
+  min-height: 2.5rem;
+  margin-left: auto;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+/* Narrow: one column (the main and side groups dissolve), with the sliders
+   under the chart, so moving one shows the line move. Wide: the drawing,
+   working and sliders on the left, the chart and score on the right. */
+.xor__body {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.xor__main,
+.xor__side {
+  display: contents;
+}
+
+.xor__network {
+  order: 1;
+}
+
+.xor__working {
+  order: 2;
+}
+
+.xor__chart {
+  order: 3;
+}
+
+.xor__score {
+  order: 4;
+}
+
+.xor__sliders {
+  order: 5;
+}
+
+@container (min-width: 36rem) {
+  .xor__body {
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 16rem);
+    align-items: start;
+    column-gap: 1.5rem;
+  }
+
+  .xor__main,
+  .xor__side {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+}
+
+/* The network: lanes (the switches, then links and perceptrons for each layer)
+   run left to right; each lane has two slots. Narrow, they run top to bottom.
+   Lines join slot centres, so the slots share the space evenly, with no gaps. */
+.xor__network {
+  container-type: inline-size;
+}
+
+.xor__net {
+  display: grid;
+  grid-template-columns: var(--across);
+  grid-template-rows: 1fr 1fr;
+}
+
+.xor__net > * {
+  grid-column: var(--lane);
+  grid-row: var(--slot);
+}
+
+.xor__links {
+  position: relative;
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+.xor__links svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.xor__links-down {
+  display: none;
+}
+
+.xor__node {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  align-self: center;
+  justify-self: stretch;
+  margin: 0.3rem 0;
+  padding: 0.4rem 0.45rem;
+  border: 1.5px solid var(--node, var(--nl-green-dim));
+  border-radius: 0.55rem;
+  background: var(--nl-bg);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.xor__node[data-on] {
+  background: var(--node-tint, rgb(61 255 143 / 0.12));
+}
+
+.xor__node-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--node, var(--nl-green));
+}
+
+.xor__node-total {
+  font-size: 0.7rem;
+  color: var(--nl-text);
+}
+
+.xor__node-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.xor__node--input {
+  min-width: 2.6rem;
+  border-color: var(--nl-green-dim);
+}
+
+.xor__node--input[data-on] {
+  border-color: var(--nl-green);
+}
+
+.xor__node--input .xor__node-name {
+  color: var(--nl-green-dim);
+}
+
+@container (max-width: 19rem) {
+  .xor__net {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: var(--down);
+  }
+
+  .xor__net > * {
+    grid-row: var(--lane);
+    grid-column: var(--slot);
+  }
+
+  .xor__node {
+    align-self: stretch;
+    justify-self: center;
+    width: calc(100% - 0.6rem);
+    max-width: 9rem;
+    margin: 0;
+  }
+
+  .xor__node--input {
+    max-width: 4.5rem;
+  }
+
+  .xor__links-across {
+    display: none;
+  }
+
+  .xor__links-down {
+    display: block;
+  }
+}
+
+/* Each layer's totals, worked out under the formula (Maths.jsx). */
+.xor__working {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.xor__layer-name {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--nl-green-dim);
+}
+
+.xor__layer .maths {
+  margin: 0.25rem 0 0;
+}
+
+/* The four cases: CaseChart.jsx and its CSS. */
+
+/* How many cases are right. */
+.xor__score {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--nl-text);
+}
+
+.xor__score-count {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.xor__score[data-solved] .xor__score-count {
+  color: #ffd84d;
+}
+
+/* One perceptron's weights and bias. */
+.xor__sliders {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.xor__slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--nl-text);
+}
+
+.xor__slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 1.75rem;
+  accent-color: var(--nl-green);
+}
+
+.xor__slider-value {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.xor__modes button:focus-visible,
+.xor__switch:focus-visible,
+.xor__slider input:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.xor__switch:hover,
+.xor__modes button:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+/* Colour mapping (the palette button; ../colours.js). Each part names its
+   variable with data-var, and colours.css gives it --v, --v-dim and --v-tint:
+   the switches and inputs are I1 and I2, the sliders W1, W2 and B, each total
+   T and each answer Output. The SVG lines get their colours in XorLayers.jsx. */
+.xor[data-colours='on'] .xor__switch[data-var] {
+  border-color: var(--v-dim);
+  color: var(--v-dim);
+}
+
+.xor[data-colours='on'] .xor__switch[data-var][aria-pressed='true'] {
+  border-color: var(--v);
+  background: var(--v-tint);
+  color: var(--v);
+}
+
+.xor[data-colours='on'] .xor__switch[data-var]:hover {
+  box-shadow: 0 0 0.6rem var(--v-tint);
+}
+
+.xor[data-colours='on'] .xor__node--input[data-var] {
+  border-color: var(--v-dim);
+}
+
+.xor[data-colours='on'] .xor__node--input[data-var][data-on] {
+  border-color: var(--v);
+  background: var(--v-tint);
+}
+
+.xor[data-colours='on'] .xor__node--input[data-var] .xor__node-name,
+.xor[data-colours='on'] .xor__node--input[data-var] .xor__node-value,
+.xor[data-colours='on'] .xor__node-total[data-var],
+.xor[data-colours='on'] .xor__node-value[data-var],
+.xor[data-colours='on'] .xor__slider[data-var],
+.xor[data-colours='on'] .xor__slider[data-var] .xor__slider-value {
+  color: var(--v);
+}
+
+.xor[data-colours='on'] .xor__slider[data-var] input {
+  accent-color: var(--v);
+}

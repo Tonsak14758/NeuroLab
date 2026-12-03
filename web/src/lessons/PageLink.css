@@ -1,0 +1,118 @@
+/* Words in lesson text that go to another page (PageLink.jsx). A solid line,
+   where a shortcut to a popup has a dashed one. The line is a border rather
+   than an underline, so the intro animation draws it too. */
+.lesson-link {
+  border-bottom: 1px solid currentColor;
+  color: var(--nl-green);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.lesson-link:hover {
+  text-shadow: 0 0 0.5rem var(--nl-glow-soft);
+}
+
+.lesson-link:focus-visible {
+  border-radius: 0.15rem;
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.lesson-link__icon {
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.25em;
+  vertical-align: -0.05em;
+}
+
+/* Back at the spot a link was followed from: the link flashes once. */
+.lesson-link[data-flash] {
+  border-radius: 0.15rem;
+  animation: lesson-link-flash 1.6s ease-out;
+}
+
+@keyframes lesson-link-flash {
+  from {
+    background: rgb(61 255 143 / 0.35);
+    box-shadow: 0 0 0 0.2rem rgb(61 255 143 / 0.35);
+  }
+
+  to {
+    background: rgb(61 255 143 / 0);
+    box-shadow: 0 0 0 0.2rem rgb(61 255 143 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-link[data-flash] {
+    animation: none;
+    background: rgb(61 255 143 / 0.2);
+  }
+}
+
+/* The Back button: at the bottom of the screen, above the page. */
+.return-bar {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  transform: translateX(-50%);
+  border: 1px solid var(--nl-green);
+  border-radius: 0.6rem;
+  background: rgb(2 4 3 / 0.94);
+  box-shadow:
+    0 0 0.8rem var(--nl-glow-soft),
+    0 0.4rem 1.2rem rgb(0 0 0 / 0.6);
+}
+
+.return-bar button {
+  border: none;
+  background: none;
+  color: var(--nl-green);
+  font: inherit;
+  cursor: pointer;
+}
+
+.return-bar__back {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.4rem 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.return-bar__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.return-bar .return-bar__close {
+  flex: none;
+  width: 2.75rem;
+  border-left: 1px solid var(--nl-green-dim);
+  font-size: 0.9rem;
+}
+
+.return-bar__back:hover,
+.return-bar__close:hover {
+  text-shadow: 0 0 0.5rem var(--nl-glow);
+}
+
+.return-bar button:focus-visible {
+  border-radius: 0.4rem;
+  outline: 2px solid var(--nl-green);
+  outline-offset: -3px;
+}
+
+/* Room under the page, so the Back button never covers Previous and Next. */
+.dashboard:has(.return-bar) {
+  padding-bottom: 6rem;
+}

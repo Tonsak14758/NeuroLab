@@ -3,7 +3,9 @@
     "name": "NeuroLab"
   },
   "home": {
-    "title": "NeuroLab"
+    "title": "NeuroLab",
+    "login": "Log in",
+    "dashboard": "Dashboard"
   },
   "topbar": {
     "switchLanguage": "Switch to {{language}}",
@@ -16,7 +18,950 @@
       "heading": "Language switch",
       "hint": "The flag switches between these two languages.",
       "slot": "Language {{number}}"
+    },
+    "colours": {
+      "heading": "Colour mapping",
+      "hint": "Give each variable, such as I1, W1, B, T and Output, its own colour in lesson diagrams and calculations. The palette button in a diagram turns it on and off too.",
+      "label": "Colour each variable"
     }
+  },
+  "login": {
+    "title": "Log in",
+    "close": "Close",
+    "guest": "Continue as guest",
+    "guestHint": "No email or password. You'll get six words that open your account on any device.",
+    "or": "or",
+    "wordsLabel": "Already have your six words?",
+    "wordsPlaceholder": "six words, separated by spaces",
+    "open": "Open my account",
+    "creating": "Creating your account…",
+    "opening": "Opening your account…",
+    "errors": {
+      "format": "Enter all six words, separated by spaces.",
+      "unknownWord": "“{{word}}” isn't one of our words. Check the spelling.",
+      "wrongWords": "No account has those words. Check them and try again.",
+      "network": "Couldn't reach the server. Check your connection and try again.",
+      "rateLimited": "Too many attempts from this network. Wait a few minutes and try again.",
+      "guestOff": "Guest accounts are switched off on the server.",
+      "serverNotReady": "The server isn't set up for accounts yet.",
+      "notConfigured": "This copy of NeuroLab isn't connected to a server, so accounts aren't available.",
+      "failed": "Something went wrong. Please try again."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "general": {
+      "title": "General",
+      "account": "Account"
+    },
+    "learning": {
+      "title": "Learning",
+      "preKnowledge": "Pre-knowledge",
+      "basics": "Basics",
+      "neuralNetworks": "Neural networks"
+    }
+  },
+  "lessons": {
+    "number": "Lesson {{number}}",
+    "preKnowledgeNumber": "Pre-knowledge {{number}}",
+    "comingSoon": "Coming soon.",
+    "previous": "Previous: {{title}}",
+    "next": "Next: {{title}}",
+    "previousLesson": "Previous lesson: {{title}}",
+    "nextLesson": "Next lesson: {{title}}",
+    "fullPage": "Read the full page: {{title}}",
+    "nav": {
+      "topics": "Lesson topics",
+      "subtopics": "Subtopics of {{topic}}",
+      "steps": "Previous and next"
+    },
+    "back": {
+      "region": "Back to where you were",
+      "label": "Back to {{place}}",
+      "inTopic": "{{topic}}: {{page}}",
+      "inLesson": "{{lesson}}: {{page}}",
+      "close": "Close"
+    },
+    "readAloud": {
+      "read": "Read aloud",
+      "stop": "Stop reading",
+      "noVoice": "This browser has no voice for this language.",
+      "words": {
+        "times": "times",
+        "plus": "plus",
+        "minus": "minus",
+        "negative": "minus",
+        "equals": "equals",
+        "output": "so the output is",
+        "through": "through",
+        "gives": "gives"
+      }
+    },
+    "shortcut": {
+      "close": "Close"
+    },
+    "colours": {
+      "button": "Colour each variable"
+    },
+    "hints": {
+      "button": "Hints: what each part does",
+      "region": "Hints",
+      "count": "Hint {{number}} of {{total}}",
+      "about": "What it is",
+      "do": "What you can do",
+      "look": "What to look for",
+      "effects": "What it changes",
+      "back": "Back",
+      "next": "Next",
+      "done": "Done",
+      "exit": "Leave hints"
+    },
+    "topics": {
+      "explanation": "Explanation",
+      "summary": "Summary",
+      "tryIt": "Try it",
+      "challenge": "Challenge",
+      "quiz": "Quiz"
+    },
+    "pre-knowledge": {
+      "intro": "Start here if maths or machine learning is new to you."
+    },
+    "basics": {
+      "intro": "Each lesson builds on the one before."
+    },
+    "neural-networks": {
+      "intro": "Many perceptrons in layers, learning together."
+    },
+    "why-machine-learning": {
+      "title": "Why Machine Learning?",
+      "description": "What machines that learn from examples can do, and where you already meet them."
+    },
+    "why-neural-networks": {
+      "title": "Why Neural Networks?",
+      "description": "Why most of today's AI is built from them."
+    },
+    "maths": {
+      "title": "The Maths You Need",
+      "description": "Adding and multiplying, with negative numbers and decimals."
+    },
+    "variables": {
+      "title": "Variables",
+      "description": "Letters that stand for numbers, like I1, W1 and B."
+    },
+    "how-lessons-work": {
+      "title": "How the Lessons Work",
+      "description": "How every lesson shows its sums, colours, diagrams and links."
+    },
+    "perceptron": {
+      "title": "The Binary Perceptron",
+      "description": "A single artificial neuron that answers yes or no.",
+      "explanation": {
+        "what": {
+          "title": "What is a perceptron?",
+          "text": [
+            "A **perceptron** is the simplest kind of artificial neuron. It looks at a few numbers and answers a yes-or-no question with **1** (yes) or **0** (no).",
+            "Think about deciding whether to go for a walk. You check two things: is it sunny, and do you have free time? One of them may matter more to you than the other.",
+            [
+              "**Inputs** are the numbers the perceptron looks at, such as 1 for sunny and 0 for not sunny.",
+              "**Weights** say how much each input matters. A bigger weight counts for more.",
+              "The **bias** is a starting nudge that makes a yes easier or harder to reach.",
+              "The **total** is each input multiplied by its weight, all added up, plus the bias.",
+              "The **output** is the answer: 1 if the total is above 0, otherwise 0. This last step is called the **step function**."
+            ],
+            "For example, give sunny a weight of 0.6, free time a weight of 0.4, and use a bias of −0.5. Sunny is input 1 (I1) and free time is input 2 (I2), each 1 for yes and 0 for no:",
+            {
+              "maths": "I1 × W1 + I2 × W2 + B = T → Output",
+              "rows": [
+                [
+                  "A sunny day with free time",
+                  "1 × 0.6 + 1 × 0.4 + (−0.5) = 0.5 → 1"
+                ],
+                [
+                  "A cloudy day with free time",
+                  "0 × 0.6 + 1 × 0.4 + (−0.5) = −0.1 → 0"
+                ]
+              ],
+              "legend": "I = input, W = weight, B = bias, T = total. Output is 1 if T is above 0, otherwise 0."
+            },
+            "So on the sunny day the answer is 1: go for a walk. On the cloudy day it's 0: stay in.",
+            { "widget": "perceptron-walk" }
+          ]
+        },
+        "history": {
+          "title": "History of perceptrons and neurons",
+          "text": [
+            "The perceptron is loosely based on a brain cell called a **neuron**. In 1943, Warren McCulloch and Walter Pitts described a neuron with simple maths. In the late 1950s, Frank Rosenblatt built the perceptron on their idea and gave it a way to learn. The parts line up like this:",
+            { "widget": "neuron-perceptron" },
+            [
+              "**Dendrites**, the neuron's branches, receive signals from other neurons, often thousands of them. They are its **inputs**. A perceptron can have as many inputs as we like, too: our example has 2, but today's computers can handle millions, such as one for each pixel of a photo.",
+              "Each signal arrives through a **synapse**, a connection that can be strong or weak. Its strength is the **weight**. Some synapses even hold the neuron back, like a negative weight.",
+              "The **cell body** adds up everything that arrives. That's the **total**.",
+              "If the total passes a certain level, the neuron **fires**, sending a pulse along its **axon**; otherwise it stays quiet. That all-or-nothing choice is the **step function**, and the result is the **output**: 1 or 0.",
+              "Some neurons fire more easily than others. How easily a neuron fires is like the **bias**."
+            ],
+            "**A perceptron is designed to mimic a neuron, but it isn't one.** A real neuron does far more:",
+            [
+              "**What it is:** a perceptron is a small formula. A neuron is a living cell.",
+              "**Learning:** a perceptron checks its answers against the right ones. A neuron mostly learns without anyone marking its answers.",
+              "**Signals:** a perceptron passes on plain numbers, and its answer is only 1 or 0. A neuron uses electrical pulses and chemicals, and the timing of its pulses matters too. Plain numbers hold less information, so a perceptron loses some along the way."
+            ],
+            "**How a perceptron loses information.** Follow the [walk example](perceptron-walk) from the weather to the answer:",
+            [
+              "**The input:** the weather becomes a plain number, here only 1 or 0. A bright, hot day and a day with just a little sun both become sunny = 1.",
+              "**The total:** some detail is still there. A sunny day with free time gives 0.5, but a sunny day without free time gives only 0.1.",
+              "**The output:** the step function turns both totals into 1, so this detail is lost too. The perceptron can't tell a strong yes from a weak one."
+            ],
+            {
+              "maths": "I1 × W1 + I2 × W2 + B = T → Output",
+              "rows": [
+                [
+                  "A sunny day with free time",
+                  "1 × 0.6 + 1 × 0.4 + (−0.5) = 0.5 → 1"
+                ],
+                [
+                  "A sunny day without free time",
+                  "1 × 0.6 + 0 × 0.4 + (−0.5) = 0.1 → 1"
+                ]
+              ],
+              "legend": "I = input, W = weight, B = bias, T = total. Output is 1 if T is above 0, otherwise 0."
+            },
+            "A neuron keeps more of the detail: the stronger its signals, the more often it fires. Its pulses don't keep a steady beat, though. Their timing looks random, partly because a real neuron also gets signals from thousands of other neurons that we can't see here. Try it: with both signals on, switch Signal 2 off and on, and watch the [Output over time](neuron-perceptron) strips. Losing detail like this is a real limitation of the perceptron. Later in this lesson, on [the Activation functions page](/perceptron/explanation/activation), you'll meet a way around it: an answer that can be any number between 0 and 1, so a strong yes and a weak yes no longer look the same.",
+            "Scientists keep finding that single neurons do more than we thought. In 2020, a team found that one human neuron can solve XOR, a problem you'll meet [later in this lesson](/perceptron/explanation/multi-layer) that a single perceptron can't solve (Gidon and others, 2020). In 2021, another team needed a network of artificial neurons 5 to 8 layers deep to copy what a detailed computer model of one brain neuron does (Beniaguev, Segev and London, 2021).",
+            "So one real neuron can do what one perceptron can't. What if we join perceptrons together? That's [the next page](/perceptron/explanation/multi-layer)."
+          ]
+        },
+        "multi-layer": {
+          "title": "Multi-layer perceptrons",
+          "text": [
+            "One perceptron splits yes from no with **one straight line**. Think of the four ways to set two inputs as the corners of a square: (0, 0), (1, 0), (0, 1) and (1, 1). The perceptron draws a line across the square: the corners on one side get 1, and the corners on the other side get 0. That's enough for AND (both inputs are 1) and OR (at least one is).",
+            "Now think of a **staircase light**. It has switch 1 at the bottom of the stairs and switch 2 at the top, and flipping either switch changes the light. So the light is on when exactly one switch is up:",
+            [
+              "Both switches down: off (0).",
+              "Only switch 1 up: on (1).",
+              "Only switch 2 up: on (1).",
+              "Both switches up: off (0)."
+            ],
+            "This pattern is called **XOR**. Its two “on” corners sit diagonally opposite each other, so no single straight line can put them on one side and the two “off” corners on the other. One perceptron can't do it, whatever its weights and bias. A 1969 book by Marvin Minsky and Seymour Papert made this limit famous, and interest in perceptrons dropped for years.",
+            "[Try it in the diagram](xor-one). With “One perceptron”, move the weights and the bias, and count how many of the four cases you get right. Then switch to “Two layers”, which the rest of this page explains.",
+            { "widget": "xor-one" },
+            "The fix is to join perceptrons in **layers**. First, two perceptrons each look at both switches and draw a line of their own. They make up a **hidden layer**, because their answers aren't the final answer:",
+            [
+              "**At least one up?** Weights 1 and 1, bias −0.5. It says 1 unless both switches are down.",
+              "**Not both up?** Weights −1 and −1, bias 1.5. It says 1 unless both switches are up."
+            ],
+            "Then a third perceptron, the **output layer**, looks at their two answers and asks: **do both say yes?** Weights 1 and 1, bias −1.5. Both say yes only when exactly one switch is up, so the light comes on at the right times. Perceptrons joined like this make a **multi-layer perceptron**.",
+            "For example, with only switch 1 up, the inputs are I1 = 1 and I2 = 0:",
+            {
+              "maths": "I1 × W1 + I2 × W2 + B = T → Output",
+              "rows": [
+                [
+                  "At least one up?",
+                  "1 × 1 + 0 × 1 + (−0.5) = 0.5 → 1"
+                ],
+                [
+                  "Not both up?",
+                  "1 × (−1) + 0 × (−1) + 1.5 = 0.5 → 1"
+                ],
+                [
+                  "Do both say yes?",
+                  "1 × 1 + 1 × 1 + (−1.5) = 0.5 → 1"
+                ]
+              ],
+              "legend": "I = input, W = weight, B = bias, T = total. Output is 1 if T is above 0, otherwise 0. For “do both say yes?”, I1 and I2 are the answers of the two hidden perceptrons."
+            },
+            "All three totals are above 0, so all three say 1: the light is on. [Try it in the diagram](xor-layers), then flip the switches for the other cases.",
+            "Here, the weights were set by hand. To find them by itself, a multi-layer network needs two more ideas: answers that aren't only 1 or 0, on [the next page](/perceptron/explanation/activation), and a way to share out the blame for a wrong answer, called **backpropagation**. It became popular in 1986, and you'll meet it in [Lesson 6](/multi-layer-networks).",
+            "Brains work in layers too: one neuron's output is the next neuron's input. And as [the History page](/perceptron/explanation/history) showed, one real neuron can solve XOR alone, so a single neuron is more like a small network than like one perceptron."
+          ]
+        },
+        "activation": {
+          "title": "Activation functions",
+          "text": [
+            "The last step of a perceptron, turning the total into the output, is called its **activation function**. So far, every perceptron has used the **step function**: 1 if the total is above 0, otherwise 0.",
+            "The step function throws detail away. In the [walk example](perceptron-walk), a sunny day with free time and a sunny day without it both give 1:",
+            {
+              "maths": "I1 × W1 + I2 × W2 + B = T → Output",
+              "rows": [
+                [
+                  "A sunny day with free time",
+                  "1 × 0.6 + 1 × 0.4 + (−0.5) = 0.5 → 1"
+                ],
+                [
+                  "A sunny day without free time",
+                  "1 × 0.6 + 0 × 0.4 + (−0.5) = 0.1 → 1"
+                ]
+              ],
+              "legend": "I = input, W = weight, B = bias, T = total. Output is 1 if T is above 0, otherwise 0."
+            },
+            "In the [staircase-light network](xor-layers), each perceptron passes on only 1 or 0, too. Other activation functions keep the detail:",
+            [
+              "**Sigmoid** turns any total into a number between 0 and 1. A big total gives nearly 1, a very negative one nearly 0, and a total of 0 gives 0.5. [Lesson 4](/logistic-regression) uses it to answer with a probability instead of a hard yes or no. For the two sunny days, the totals become 0.62 and 0.52, so a strong yes and a weak yes no longer look the same:"
+            ],
+            {
+              "maths": "T → sigmoid → Output",
+              "rows": [
+                [
+                  "A sunny day with free time",
+                  "0.5 → sigmoid → 0.62"
+                ],
+                [
+                  "A sunny day without free time",
+                  "0.1 → sigmoid → 0.52"
+                ]
+              ],
+              "legend": "T = total. Sigmoid turns T into the Output: a number between 0 and 1."
+            },
+            [
+              "**ReLU** (Rectified Linear Unit) keeps a positive total as it is and turns a negative one into 0. It's simple and quick to work out, and very common in today's networks."
+            ],
+            "Compare the three in the [activation diagram](activation-curves): move T, and watch the two sunny days.",
+            { "widget": "activation-curves" },
+            "A real neuron is closer to a smooth curve than to a step: the stronger its input, the more often it fires, up to a top speed, because it needs a short rest after each pulse. So a neuron's output looks more like sigmoid than like the step function.",
+            "Sigmoid also keeps the numbers in check. However big a total gets, its Output stays between 0 and 1, so numbers can't keep growing from one layer to the next. Without an activation function, big totals get bigger at every layer, and the numbers can explode: you'll see it happen on [the next page](/perceptron/explanation/learning).",
+            "Smooth activation functions also let a multi-layer network learn. One perceptron can learn from its wrong answers alone, as [the next page](/perceptron/explanation/learning) shows. But the perceptrons in a hidden layer have no right answers of their own. The network has to work out how a small nudge to each weight would change the final answer, and with the step function, a small nudge usually changes nothing. With sigmoid, a small nudge makes a small change, so the network can tell which way helps. You'll see this in [Lesson 6](/multi-layer-networks)."
+          ]
+        },
+        "learning": {
+          "title": "Learning",
+          "text": [
+            "**Learning** means finding good weights and a good bias. The perceptron starts with a guess, checks its answers against examples, and nudges the numbers a little each time it's wrong.",
+            "First, [give one perceptron the examples](one-learner): the inputs and the right answers. Watch it learn by itself, moving its own weights and bias one row at a time.",
+            { "widget": "one-learner" },
+            "Try it: [give three perceptrons a truth table](truth-learner). Tap each Target to make your own table, then press Learn and watch the loss go down.",
+            { "widget": "truth-learner" },
+            "Your brain learns in a similar way, all by itself. When you practise something, connections between neurons that are often active together grow stronger, and unused ones grow weaker. This is often summed up as “neurons that fire together wire together”. A neuron can even change how easily it fires. So changing the weights and bias by hand, as you can in the [walk example](perceptron-walk), is a simple version of what neurons do as they learn.",
+            "But the likeness is only partial. A real neuron mostly learns without anyone marking its answers right or wrong, and scientists still don't fully understand how brains learn. Artificial neural networks borrow the idea, not the biology.",
+            "This way of learning works for one perceptron. The multi-layer network for the [staircase light](xor-layers) can learn its weights too, but it needs the smooth activation functions from [the previous page](/perceptron/explanation/activation) and a method called backpropagation, which you'll meet in [Lesson 6](/multi-layer-networks).",
+            "One more idea to finish. Before the step function, the total is already a number, like 0.5 or 0.1. What if we want a number as the answer, such as how many minutes you'll walk? Then we keep the total as the answer. That's [Lesson 2: Linear regression](/linear-regression)."
+          ]
+        }
+      },
+      "summary": {
+        "what": [
+          [
+            "A **perceptron** looks at a few numbers, its **inputs**, and answers a yes-or-no question with **1** (yes) or **0** (no).",
+            "Each input is multiplied by its **weight**, which says how much it matters. These are added up, plus the **bias**, to make the **total**.",
+            "The **step function** gives the **output**: 1 if the total is above 0, otherwise 0."
+          ],
+          {
+            "maths": "I1 × W1 + I2 × W2 + B = T → Output",
+            "rows": [
+              [
+                "A sunny day with free time",
+                "1 × 0.6 + 1 × 0.4 + (−0.5) = 0.5 → 1"
+              ]
+            ],
+            "legend": "I = input, W = weight, B = bias, T = total. Output is 1 if T is above 0, otherwise 0."
+          },
+          "Change the inputs, weights and bias yourself in the [walk example](perceptron-walk)."
+        ],
+        "history": [
+          [
+            "The perceptron is loosely based on a brain cell, the **neuron**. Dendrites are like its inputs, synapses its weights, the cell body its total, how easily it fires its bias, and firing or staying quiet its output.",
+            "Warren McCulloch and Walter Pitts described a neuron with simple maths in 1943. Frank Rosenblatt built the perceptron in the late 1950s and gave it a way to learn.",
+            "A perceptron only mimics a neuron. Its answer is only 1 or 0, so it loses detail that a neuron's pulses keep.",
+            "One real neuron can solve XOR, which one perceptron can't."
+          ],
+          "[Compare a neuron and a perceptron](neuron-perceptron) side by side."
+        ],
+        "multi-layer": [
+          [
+            "One perceptron splits yes from no with one straight line. So it can't work a **staircase light** (XOR), which is on when exactly one switch is up.",
+            "Two perceptrons in a **hidden layer**, “at least one up?” and “not both up?”, and one in the **output layer**, “do both say yes?”, can.",
+            "Perceptrons joined in layers make a **multi-layer perceptron**."
+          ],
+          "For example, with only switch 1 up (I1 = 1, I2 = 0):",
+          {
+            "maths": "I1 × W1 + I2 × W2 + B = T → Output",
+            "rows": [
+              [
+                "At least one up?",
+                "1 × 1 + 0 × 1 + (−0.5) = 0.5 → 1"
+              ],
+              [
+                "Not both up?",
+                "1 × (−1) + 0 × (−1) + 1.5 = 0.5 → 1"
+              ],
+              [
+                "Do both say yes?",
+                "1 × 1 + 1 × 1 + (−1.5) = 0.5 → 1"
+              ]
+            ],
+            "legend": "I = input, W = weight, B = bias, T = total. Output is 1 if T is above 0, otherwise 0. For “do both say yes?”, I1 and I2 are the answers of the two hidden perceptrons."
+          },
+          "[Try it in the diagram](xor-layers). To find its weights by itself, a network needs smooth activation functions and backpropagation, which you'll meet in [Lesson 6](/multi-layer-networks)."
+        ],
+        "activation": [
+          [
+            "The **activation function** is the last step: it turns the total into the output.",
+            "The **step function** gives only 1 or 0, so it throws detail away.",
+            "**Sigmoid** gives a number between 0 and 1, so a strong yes and a weak yes look different.",
+            "**ReLU** (Rectified Linear Unit) keeps a positive total as it is and turns a negative one into 0.",
+            "Sigmoid also keeps the numbers from exploding: its Output always stays between 0 and 1."
+          ],
+          "With the two sunny days from the [walk example](perceptron-walk):",
+          {
+            "maths": "T → sigmoid → Output",
+            "rows": [
+              [
+                "A sunny day with free time",
+                "0.5 → sigmoid → 0.62"
+              ],
+              [
+                "A sunny day without free time",
+                "0.1 → sigmoid → 0.52"
+              ]
+            ],
+            "legend": "T = total. Sigmoid turns T into the Output: a number between 0 and 1."
+          },
+          "Compare them in the [activation diagram](activation-curves).",
+          "Smooth functions like sigmoid also let a multi-layer network learn. You'll see how in [Lesson 6](/multi-layer-networks)."
+        ],
+        "learning": [
+          [
+            "**Learning** means finding good weights and a good bias: start with a guess, check the answers against examples, and nudge the numbers a little each time an answer is wrong.",
+            "Brains also strengthen connections between neurons that are often active together, but the likeness is only partial.",
+            "A multi-layer network needs smooth activation functions and backpropagation to learn, in [Lesson 6](/multi-layer-networks)."
+          ],
+          "Try changing the weights and bias yourself in the [walk example](perceptron-walk).",
+          "Next, [Lesson 2: Linear regression](/linear-regression) keeps the total as the answer, to predict a number."
+        ]
+      },
+      "walk": {
+        "title": "Play with the example",
+        "terms": "Terms",
+        "specific": "Specific",
+        "general": "General",
+        "hint": "Tap Sunny or Free time to switch it on or off, and watch the answer change.",
+        "hintGeneral": "Tap Input 1 or Input 2 to switch it between 1 and 0, and watch the output change.",
+        "sunny": "Sunny",
+        "free": "Free time",
+        "input1": "Input 1",
+        "input2": "Input 2",
+        "weight1": "Weight 1",
+        "weight2": "Weight 2",
+        "on": "Yes",
+        "off": "No",
+        "total": "Total",
+        "bias": "Bias",
+        "output": "Output",
+        "yes": "go for a walk",
+        "no": "stay in",
+        "legend": "I = input, W = weight, B = bias, T = total",
+        "above": "<t>T = {{total}}</t> is above 0, so <o>Output = 1</o>: go for a walk.",
+        "notAbove": "<t>T = {{total}}</t> is not above 0, so <o>Output = 0</o>: stay in.",
+        "aboveGeneral": "<t>T = {{total}}</t> is above 0, so <o>Output = 1</o>.",
+        "notAboveGeneral": "<t>T = {{total}}</t> is not above 0, so <o>Output = 0</o>.",
+        "lineNo": "0: stay in",
+        "lineYes": "1: go for a walk",
+        "lineNoGeneral": "Output = 0",
+        "lineYesGeneral": "Output = 1",
+        "change": "Change the weights and bias",
+        "weightSunny": "Weight for sunny",
+        "weightFree": "Weight for free time",
+        "biasSlider": "Bias",
+        "reset": "Set to the example",
+        "hints": {
+          "diagram": {
+            "title": "The perceptron",
+            "about": "The walk example as a picture: the two inputs on the left, a line for each weight, the total in the middle and the Output on the right.",
+            "do": "Tap Sunny or Free time to switch that input between 1 (yes) and 0 (no).",
+            "look": "A thicker line is a bigger weight: that input counts for more. An input of 0 adds nothing, so its line fades.",
+            "effects": "Each tap changes the total, the sum under the picture, the answer and the number line."
+          },
+          "formula": {
+            "title": "The sum",
+            "about": "The same total written out, with each symbol above the number in its place right now. The legend says what each letter means.",
+            "look": "Follow one input from the picture down to its column here. The sentence under the sum says whether T is above 0, and so what the Output is."
+          },
+          "line": {
+            "title": "The number line",
+            "about": "Where the total T sits compared with 0, the cut-off.",
+            "look": "Right of 0 means Output 1: go for a walk. At 0 or to the left means Output 0: stay in."
+          },
+          "more": {
+            "title": "The weights and bias",
+            "about": "How much each input counts (its weight), and the bias that's added at the end.",
+            "do": "Open \"Change the weights and bias\" and move the sliders. \"Set to the example\" goes back to the text's sunny day with free time.",
+            "look": "A negative weight holds the answer back: its line turns red (dashed, with colours on).",
+            "effects": "The lines' thickness, the total, the sum, the answer and the number line all follow."
+          },
+          "controls": {
+            "title": "Words and colours",
+            "about": "Specific uses the example's words (Sunny, Free time). General uses the names every perceptron has: Input 1 (I1), Weight 1 (W1), Bias (B), Total (T).",
+            "do": "Switch between Specific and General. The palette button turns colour mapping on or off.",
+            "look": "With colours on, each variable keeps one colour everywhere: in the picture, the sum and the sliders.",
+            "effects": "Only the names and colours change, never the numbers."
+          }
+        }
+      },
+      "compare": {
+        "title": "A neuron and a perceptron, side by side",
+        "hint": "Switch the signals on and off, then tap a pair to see which parts match.",
+        "neuron": "A real neuron",
+        "perceptron": "A perceptron",
+        "signal": "Signal {{number}}",
+        "on": "On",
+        "off": "Off",
+        "dendrites": "Dendrites",
+        "synapses": "Synapses",
+        "cellBody": "Cell body",
+        "firingLevel": "Firing level",
+        "axon": "Axon",
+        "input": "Input {{number}}",
+        "inputs": "Inputs",
+        "weights": "Weights",
+        "total": "Total",
+        "bias": "Bias",
+        "output": "Output",
+        "pairs": "Matching parts",
+        "explain": {
+          "inputs": "Dendrites are the branches that receive signals from other neurons, just as a perceptron receives its inputs.",
+          "weights": "A synapse can be strong or weak, so some signals count for more than others. In a perceptron, that is the weight.",
+          "total": "The cell body adds up all the signals that come in. The perceptron adds up each input times its weight, plus the bias.",
+          "bias": "A neuron fires only when its signals pass its firing level, and some neurons fire more easily than others. In a perceptron, the bias sets how easy a yes is.",
+          "output": "When the neuron fires, a pulse runs down the axon to the next neurons. The perceptron's output is its answer: 1 or 0."
+        },
+        "quiet": "Stays quiet: the signals don't reach the firing level",
+        "firesSlow": "Fires: fewer pulses, at uneven times",
+        "firesFast": "Fires: many pulses, at uneven times",
+        "answer": "T = {{total}}, so Output = {{output}}",
+        "overTime": "Output over time",
+        "notice": "Compare the outputs: with both signals on, the neuron fires often; with only Signal 1, less often. The perceptron says 1 both times.",
+        "hints": {
+          "signals": {
+            "title": "The two signals",
+            "about": "Two signals coming in. The same two reach both drawings: the neuron's dendrites and the perceptron's inputs.",
+            "do": "Tap Signal 1 or Signal 2 to switch it on or off.",
+            "look": "Watch both drawings at once.",
+            "effects": "The neuron's cell body fills more or less, and the perceptron's total changes. Each one's Output over time changes too."
+          },
+          "neuron": {
+            "title": "The neuron",
+            "about": "A real nerve cell, made simple: signals come in along the dendrites, through synapses of different strengths, and add up in the cell body.",
+            "look": "The cell body fills towards the dashed firing level. Past it, the neuron fires: pulses run down the axon. The strip under it shows the pulses over time, at uneven moments, and more of them when both signals are on."
+          },
+          "perceptron": {
+            "title": "The perceptron",
+            "about": "The same idea in maths: each input times its weight, added up to a total, then the step gives 1 or 0.",
+            "look": "Its Output is a steady 1 or 0, not pulses. Compare its strip with the neuron's: the perceptron keeps only yes or no."
+          },
+          "pairs": {
+            "title": "Matching parts",
+            "about": "Five pairs: a part of the neuron, and the part of the perceptron that copies it.",
+            "do": "Tap a pair to light up both parts. Tap it again to see everything.",
+            "look": "The sentence under the buttons says how the two parts match, and where the perceptron is simpler.",
+            "effects": "The other parts fade, so the pair stands out in both drawings."
+          }
+        }
+      },
+      "xor": {
+        "title": "The staircase light: one perceptron or two layers?",
+        "hint": "Flip the switches and watch the light. Can one perceptron get every case right?",
+        "modes": "How many layers",
+        "one": "One perceptron",
+        "layers": "Two layers",
+        "switch": "Switch {{number}}",
+        "up": "Up",
+        "down": "Down",
+        "light": "Light",
+        "on": "On",
+        "off": "Off",
+        "shouldBeOn": "should be on",
+        "shouldBeOff": "should be off",
+        "single": "One perceptron",
+        "hidden": "Hidden layer",
+        "output": "Output layer",
+        "anyUp": "At least one up?",
+        "notBoth": "Not both up?",
+        "bothYes": "Do both say yes?",
+        "weight1": "Weight 1 (W1)",
+        "weight2": "Weight 2 (W2)",
+        "bias": "Bias (B)",
+        "chart": "The four cases",
+        "saysOn": "light on here",
+        "score": "{{right}} of 4 right.",
+        "tryMore": "Move the weights and the bias: can you get all 4?",
+        "best": "That's the best one straight line can do. The two “on” corners are opposite each other, so one corner always ends up on the wrong side.",
+        "solved": "Every case is right: the light is on only when exactly one switch is up.",
+        "legend": "I = input, W = weight, B = bias, T = total. Output is 1 if T is above 0, otherwise 0.",
+        "outputInputs": "Here, I1 and I2 are the answers of the two hidden perceptrons.",
+        "reset": "Set to the example",
+        "hints": {
+          "controls": {
+            "title": "The switches and the light",
+            "about": "The staircase light: switch 1 (I1) and switch 2 (I2). The light should be on when exactly one switch is up.",
+            "do": "Flip switch 1 and switch 2. \"Set to the example\" puts only switch 1 up: the text's worked example.",
+            "look": "If the network gets it wrong, the light says what it should be, in red.",
+            "effects": "Every flip goes through the drawing, the working and the chart, where the ringed corner moves."
+          },
+          "modes": {
+            "title": "One perceptron or two layers",
+            "about": "Two ways to try to work the light: one perceptron on its own, or two hidden perceptrons and an output.",
+            "do": "Pick One perceptron or Two layers. The palette button turns colour mapping on or off.",
+            "look": "One perceptron gets at most 3 of the 4 cases right. Two layers get all 4.",
+            "effects": "The drawing, the working and the chart change to the network you pick."
+          },
+          "network": {
+            "title": "The network",
+            "about": "The perceptrons as a drawing: the switches on the left, a line for each weight, and each perceptron's total and answer.",
+            "look": "Thicker lines are bigger weights; red or dashed ones are negative. Follow the switches' 1s and 0s through to the answer."
+          },
+          "working": {
+            "title": "The working",
+            "about": "Each perceptron's sum for the switches as they are now, with the formula above the numbers.",
+            "look": "With two layers, the output layer's I1 and I2 are the hidden perceptrons' answers, not the switches."
+          },
+          "sliders": {
+            "title": "The weights and bias",
+            "about": "The one perceptron's two weights and its bias.",
+            "do": "Move the sliders and try to get all four cases right.",
+            "look": "The best is 3 of 4: one straight line can't split this table.",
+            "effects": "The line on the chart moves, and the working, the drawing and the score follow."
+          },
+          "chart": {
+            "title": "The four cases",
+            "about": "Every way the two switches can be set, as the corners of a square: switch 1 up the side, switch 2 along the bottom. Filled corners should turn the light on.",
+            "look": "Each perceptron's line, and the yellow part where the light comes on. Each corner has a ✓ or ✗, the ringed corner is the switches now, and the score under the chart counts the ✓s."
+          }
+        }
+      },
+      "curves": {
+        "title": "Step, sigmoid and ReLU",
+        "hint": "Pick a function, then move T: the ringed dot shows its Output.",
+        "functions": "Activation function",
+        "step": "Step",
+        "sigmoid": "Sigmoid",
+        "relu": "ReLU",
+        "reluName": "ReLU stands for Rectified Linear Unit: a straight line (linear) that's cut off at 0 (rectified).",
+        "chart": "The Output for every total T from −3 to 3",
+        "axisT": "T",
+        "axisOutput": "Output",
+        "total": "Total (T)",
+        "now": "T on the slider",
+        "withFree": "A sunny day with free time",
+        "withoutFree": "A sunny day without free time",
+        "legend": {
+          "step": "T = total. The step function gives Output 1 if T is above 0, otherwise 0.",
+          "sigmoid": "T = total. Sigmoid turns T into the Output: a number between 0 and 1.",
+          "relu": "T = total. ReLU keeps T as the Output when T is above 0, otherwise gives 0."
+        },
+        "hints": {
+          "functions": {
+            "title": "Step, sigmoid or ReLU",
+            "about": "Three activation functions: each one turns the total T into the Output.",
+            "do": "Pick Step, Sigmoid or ReLU. The palette button turns colour mapping on or off.",
+            "effects": "The curve, the two days' dots and the working all change to the function you pick."
+          },
+          "plot": {
+            "title": "The curve",
+            "about": "T from −3 to 3 along the bottom, and the Output it gives up the side.",
+            "look": "The two dots are the walk example's sunny days (T = 0.5 and T = 0.1). On the step they're at the same height; on sigmoid and ReLU they're apart. The ringed dot is the slider's T."
+          },
+          "slider": {
+            "title": "Try a total",
+            "about": "A total T of your own, from −3 to 3.",
+            "do": "Move the slider.",
+            "look": "The ringed dot slides along the curve, with dashed guides down to T and across to its Output.",
+            "effects": "The first line of the working follows."
+          },
+          "working": {
+            "title": "The working",
+            "about": "Each total going through the function, like T → sigmoid → Output: for the slider and for both days.",
+            "look": "The legend under it says what each name means."
+          }
+        }
+      },
+      "solo": {
+        "title": "One perceptron learns by itself",
+        "intro": "Until now you were the machine: you moved the weights and bias yourself. Now you only give the examples: the inputs and the right answer (the Target column). The perceptron learns by itself, moving its own weights and bias. You can still move them, and the learning rate, to see what changes.",
+        "presets": "Ready-made tables",
+        "preset": {
+          "and": "AND",
+          "or": "OR",
+          "onlyI1": "Only I1",
+          "xor": "XOR"
+        },
+        "next": "Checked next",
+        "target": "Target",
+        "output": "Output",
+        "right": "Right?",
+        "targetLabel": "Target for the row {{row}}: {{value}}. Tap to change it.",
+        "learn": "Learn",
+        "pause": "Pause",
+        "step": "Step",
+        "reset": "Reset",
+        "roundCount": "Round {{round}}",
+        "checking": "Next: row {{row}}",
+        "rightCount": "{{right}} of 4 right",
+        "status": {
+          "ready": "Press Learn, or Step to check one row at a time.",
+          "learning": "Learning… round {{round}}",
+          "learned": "Learned it: round {{round}} had no mistakes, after {{checks}} checks.",
+          "tooLong": "{{rounds}} rounds, and still a mistake in every round: no straight line can split this table, so one perceptron can't learn it.",
+          "notYet": "{{rounds}} rounds, and still a mistake in every round. It hasn't finished yet: one straight line can split this table, so it can learn it, but its weights started far from an answer. Press Learn to keep going, or try a bigger learning rate for bigger steps."
+        },
+        "test": "Test it",
+        "testHint": "Flip the inputs to choose a row; Step checks it next. Does the perceptron give the answer your table wants? Move a weight bar and see if it still does.",
+        "switchLabel": "Input I{{number}} is {{value}}. Tap to change it.",
+        "answerAbove": "<t>T = {{total}}</t> is above 0, so <o>Output = 1</o>.",
+        "answerBelow": "<t>T = {{total}}</t> is not above 0, so <o>Output = 0</o>.",
+        "tableSays": "Your table says {{target}}.",
+        "network": "The perceptron, for the row it checks next",
+        "weights": "Weights and bias",
+        "weight": "Weight {{number}} (W{{number}})",
+        "bias": "Bias (B)",
+        "rate": "Learning rate (R)",
+        "rateNote": "Starting from 0, 0, 0, a bigger rate only makes the numbers bigger: it still learns in the same round. When the weights start far off, a bigger rate learns faster.",
+        "line": "Where T = 0",
+        "chart": "The four cases, and the perceptron's line",
+        "wantOn": "Target 1",
+        "wantOff": "Target 0",
+        "saysOn": "Output 1 here",
+        "workingTitle": "Checking row {{row}}",
+        "row": "Row {{row}}",
+        "legendTotal": "I = input, W = weight, B = bias, T = total. Output is 1 if T is above 0, otherwise 0.",
+        "legendError": "E = error: Target − Output. 0 means the answer is right.",
+        "legendRule": "R = learning rate. The ′ marks the value after this check. When E is 0, nothing changes; when it's wrong, each weight moves by R × E × its input.",
+        "hints": {
+          "table": {
+            "title": "Your examples",
+            "about": "Each row is an example: the inputs I1 and I2, and the right answer, the Target. You give the examples; the perceptron does the learning.",
+            "do": "Tap a Target to change it, or pick a ready-made table at the top (AND, OR, Only I1, XOR). Tap a row to choose it.",
+            "look": "Output is the perceptron's answer with the weights it has now, and ✓ or ✗ says whether it matches the Target. ▸ marks the chosen row.",
+            "effects": "A new table starts the count again."
+          },
+          "controls": {
+            "title": "Learn, Step and Reset",
+            "about": "How it learns: it checks one row, and if its answer is wrong, it moves its weights and bias a little.",
+            "do": "Step checks the chosen row, then moves on to the next. Learn keeps going until a whole round has no mistakes (or 20 rounds pass). Reset goes back to 0, 0, 0.",
+            "look": "After a wrong answer, the weight bars move and show ▲ or ▼.",
+            "effects": "The network, the bars, the table's answers, the chart's line and the working follow every check."
+          },
+          "test": {
+            "title": "Test it",
+            "about": "The chosen row: its two inputs as switches, and the perceptron's answer for them now.",
+            "do": "Flip I1 or I2 to choose another row.",
+            "look": "Does the Output match the Target? ✓ or ✗ says.",
+            "effects": "The table's ▸, the network, the chart's ring and the working all move to the row you choose, and Step checks it next."
+          },
+          "network": {
+            "title": "The perceptron",
+            "about": "The perceptron for the chosen row: the inputs, a line for each weight, the bias B and the total T, and the Output.",
+            "look": "A thicker line is a bigger weight; red is negative. An input of 0 fades its line, because it adds nothing."
+          },
+          "weights": {
+            "title": "Weights and bias",
+            "about": "The perceptron's own numbers: W1, W2 and B. Learning moves them.",
+            "do": "Drag a bar to set a number yourself.",
+            "look": "After each check, the change shows beside the value, like ▲ +0.1.",
+            "effects": "The table's answers, the network, the chart's line and the working change at once, and the count starts again."
+          },
+          "rate": {
+            "title": "The learning rate",
+            "about": "R: how big each change is. A wrong answer moves a weight by R × E × its input.",
+            "do": "Move the slider, from 0.1 to 1.",
+            "look": "From 0, 0, 0 a bigger R only makes the numbers bigger. From weights far off, a bigger R learns faster.",
+            "effects": "The R in the working changes, and so does the size of each ▲ or ▼."
+          },
+          "progress": {
+            "title": "How it's doing",
+            "about": "The round (four checks, one of each row), the row it checks next, and how many rows are right now.",
+            "look": "The message under the chart says when it has learned the table, or why it stopped."
+          },
+          "chart": {
+            "title": "The four cases",
+            "about": "The four rows as the corners of a square: I1 up the side, I2 along the bottom. Filled corners want 1.",
+            "look": "The line is where T = 0, and the tinted side is where the Output is 1. As it learns, the line moves until every corner has a ✓. The ringed corner is the chosen row."
+          },
+          "working": {
+            "title": "The working",
+            "about": "The perceptron rule for the chosen row, step by step: the total T, the error E = Target − Output, then the new W1, W2 and B.",
+            "look": "When E is 0, the answer was right and nothing changes. The ′ marks the value after this check."
+          }
+        }
+      },
+      "learner": {
+        "title": "A 3-to-1 multiplexer: three perceptrons learn your truth table",
+        "hint": "Tap each Target to make your own truth table, or pick a ready-made one. Then press Learn: the three perceptrons find their own weights and biases.",
+        "presets": "Ready-made tables",
+        "preset": {
+          "chooses": "I1 chooses I2 or I3",
+          "atLeastTwo": "At least two up",
+          "allThree": "All three up",
+          "odd": "Odd number up"
+        },
+        "target": "Target",
+        "output": "Output",
+        "right": "Right?",
+        "targetLabel": "Target for the row {{row}}: {{value}}. Tap to change it.",
+        "sum": "Sum of E²",
+        "learn": "Learn",
+        "pause": "Pause",
+        "step": "Step",
+        "reset": "Reset",
+        "rate": "Learning rate (R)",
+        "stepCount": "Step {{number}}",
+        "loss": "Loss",
+        "rightCount": "{{right}} of 8 right",
+        "lossChart": "The loss after each step",
+        "cases": "The 8 cases",
+        "casesChart": "The 4 cases with I1 = {{value}}: what your table wants, what the network answers, and H1's and H2's lines",
+        "wantOn": "Target 1",
+        "wantOff": "Target 0",
+        "saysOn": "Answer 1 here",
+        "lineH1": "H1: where its T = 0",
+        "lineH2": "H2: where its T = 0",
+        "status": {
+          "ready": "Press Learn, or Step to go one step at a time.",
+          "learning": "Learning…",
+          "learned": "Learned it: every row is right after {{steps}} steps.",
+          "stuck": "Stuck after {{steps}} steps, with {{right}} of 8 rows right: the loss has stopped going down. Some tables need more than three perceptrons.",
+          "tooLong": "Stopped after {{steps}} steps, with {{right}} of 8 rows right. Three perceptrons can't learn every table. Try Reset, or another learning rate.",
+          "exploded": "The numbers exploded at step {{steps}}: the loss is {{loss}}. Without an activation function, nothing keeps the totals small. Switch back to Sigmoid and press Reset."
+        },
+        "names": {
+          "h1": "H1",
+          "h2": "H2",
+          "out": "Output"
+        },
+        "activation": "Activation function",
+        "activations": {
+          "sigmoid": "Sigmoid",
+          "none": "None"
+        },
+        "test": "Test it",
+        "testHint": "Flip the inputs: does the network give the answer your table wants? Move a weight below and see if it still does.",
+        "switchLabel": "Input I{{number}} is {{value}}. Tap to change it.",
+        "answerAbove": "Output {{output}} is above 0.5, so the answer is 1.",
+        "answerBelow": "Output {{output}} is not above 0.5, so the answer is 0.",
+        "tableSays": "Your table says {{target}}.",
+        "noteBig": "Big totals: {{name}}'s total reaches {{total}} (row {{row}}). Sigmoid squashes it, so its Output stays between 0 and 1: that's how the activation function stops the numbers exploding. The catch: up there the curve is flat, so a nudge of 0.1 changes nothing, and {{name}} stops learning. Press Reset to start small again.",
+        "noteBigLegend": "T = total. Sigmoid turns T into the Output: a number between 0 and 1.",
+        "noteNone": "No activation function: each perceptron passes its total straight on, so an Output can be any number, even far above 1. Big totals get bigger at the next layer, and each learning step makes the weights bigger still: the numbers can explode. Switch back to Sigmoid to keep every Output between 0 and 1.",
+        "network": "The three perceptrons, for the chosen row",
+        "tap": "Flip an input or tap a row to send it through; tap a perceptron to change its numbers.",
+        "weightsOf": "{{name}}: weights and bias",
+        "weight": "Weight {{number}} (W{{number}})",
+        "bias": "Bias (B)",
+        "lossTitle": "How the loss is worked out",
+        "row": "Row {{row}}",
+        "legendError": "E = error: how far the Output is from the Target. The table squares it, E² = E × E, so every error counts as positive (rounded to 2 decimal places).",
+        "legendLoss": "Sum = all the E² added up. Rows = 8. Loss = their average: the lower, the better. Under {{done}}, with every row right, the table is learned.",
+        "stepTitle": "How the next step changes {{name}}'s {{param}}",
+        "pick": "Show the step for",
+        "legendStep": "L = the loss now. L′ = the loss if this number were 0.1 bigger. Slope = how much the loss changes as the number grows. R = learning rate. The ′ marks the new value. A negative slope means growing the number lowers the loss, so it grows.",
+        "hints": {
+          "table": {
+            "title": "Your truth table",
+            "about": "Eight rows: every way to set three inputs. The Target is the answer you want for each.",
+            "do": "Tap a Target to change it, or pick a ready-made table at the top. Tap a row to choose it.",
+            "look": "Output is the network's answer, between 0 and 1 (above 0.5 counts as 1). E² is how far off it is, squared, and ✓ or ✗ says whether it's right.",
+            "effects": "A new table starts the step count again."
+          },
+          "controls": {
+            "title": "Learn, Step and Reset",
+            "about": "Each step tries making each weight and bias 0.1 bigger, one at a time, to see which way the loss goes. Then it moves every number at once, downhill: the way that makes the loss smaller.",
+            "do": "Step does one step. Learn keeps going until every row is right and the loss is under 0.02, or until it can't do better. Reset goes back to the same starting numbers.",
+            "look": "The loss gets smaller, and the Outputs move towards their Targets.",
+            "effects": "The table, the loss chart, the 8 cases, the network, the sliders and the working all follow."
+          },
+          "test": {
+            "title": "Test it",
+            "about": "The chosen row: its three inputs as switches, and the network's answer for them.",
+            "do": "Flip I1, I2 or I3 to choose another row.",
+            "look": "Is the answer what your table says? ✓ or ✗.",
+            "effects": "The table's chosen row, the network drawing, the ring in the 8 cases and the working all move to that row."
+          },
+          "network": {
+            "title": "The network",
+            "about": "Three perceptrons: H1 and H2 look at the three inputs, and the Output looks at their answers.",
+            "do": "Tap a perceptron to show its weights and bias below.",
+            "look": "Each one shows its total T and its answer for the chosen row. Thicker lines are bigger weights; red ones are negative."
+          },
+          "weights": {
+            "title": "Weights and bias",
+            "about": "The numbers of the perceptron you tapped (H1 to start with).",
+            "do": "Drag a slider to set a number yourself.",
+            "look": "Watch whether Test it's answer still matches your table.",
+            "effects": "The table, the loss, the 8 cases and the working change at once, and the step count starts again."
+          },
+          "rate": {
+            "title": "The learning rate",
+            "about": "R: how far each step moves the numbers, W′ = W − R × Slope.",
+            "do": "Move the slider, from 1 to 10.",
+            "look": "A bigger R takes bigger steps.",
+            "effects": "The R in the working changes."
+          },
+          "progress": {
+            "title": "How it's doing",
+            "about": "The step count, the loss now, how many rows are right, and a line of the loss after each step.",
+            "look": "A line going down means it's learning. The message says when it has learned the table, or why it stopped."
+          },
+          "cases": {
+            "title": "The 8 cases",
+            "about": "The eight rows as the corners of two squares: I1 = 0 on the left and I1 = 1 on the right, with I2 up and I3 across. Filled corners want 1.",
+            "look": "The tint is where the network answers 1, and the lines are where H1's and H2's totals are 0. On \"I1 chooses I2 or I3\", once it has learned, the left square follows I2 and the right one follows I3."
+          },
+          "activation": {
+            "title": "Activation function",
+            "about": "What each perceptron does with its total: sigmoid squashes it to between 0 and 1; None passes it straight on.",
+            "do": "Pick Sigmoid or None.",
+            "look": "With None, learning soon makes the numbers explode, and it stops to say so. With sigmoid they can't explode, but a big total makes the Output stick near 0 or 1 instead.",
+            "effects": "The Outputs, the loss and the network's numbers change at once."
+          },
+          "working": {
+            "title": "The working",
+            "about": "How the loss is worked out for the chosen row, then how the next step changes one number.",
+            "do": "Pick W1, W2, W3 or B to see its step.",
+            "look": "Slope = (L′ − L) ÷ 0.1 is how much the loss changes when the number grows by 0.1. The number moves the other way: W′ = W − R × Slope."
+          }
+        }
+      }
+    },
+    "linear-regression": {
+      "title": "Linear Regression",
+      "description": "Fit a straight line through points, and measure how far off it is."
+    },
+    "gradient-descent": {
+      "title": "Loss and Gradient Descent",
+      "description": "How a model gets better, one small step downhill at a time."
+    },
+    "logistic-regression": {
+      "title": "Logistic Regression",
+      "description": "Answers as probabilities instead of a hard yes or no."
+    },
+    "multi-class": {
+      "title": "Multi-class Classification",
+      "description": "Choosing between three or more groups."
+    },
+    "multi-layer-networks": {
+      "title": "Multi-layer Networks",
+      "description": "Hidden layers that find their own weights, with backpropagation."
+    },
+    "overfitting": {
+      "title": "Overfitting and Generalisation",
+      "description": "When a model memorises its examples instead of learning, and how to fix it."
+    },
+    "cnns": {
+      "title": "Convolutional Neural Networks",
+      "description": "Networks that see: filters, feature maps and pooling."
+    }
+  },
+  "account": {
+    "heading": "Guest account",
+    "saveNow": "Save these six words now. You need them to open your account on another device, or on this one after logging out.",
+    "words": "Your six words",
+    "show": "Show words",
+    "hide": "Hide words",
+    "copy": "Copy",
+    "copied": "Copied",
+    "hint": "To open this account on another device, choose Log in and enter these words. Keep them private: anyone who has them can open your account.",
+    "logOut": "Log out",
+    "logOutWarning": "Have you saved your six words? Without them, you can't open this account again.",
+    "logOutConfirm": "Yes, log out",
+    "cancel": "Cancel",
+    "loggingOut": "Logging out…"
   },
   "intro": {
     "adding": "> adding noise…",

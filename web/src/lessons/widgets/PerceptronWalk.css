@@ -1,0 +1,603 @@
+/* Lesson 1: the "go for a walk?" perceptron, live. */
+.walk {
+  container-type: inline-size;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 1px dashed var(--nl-green-dim);
+  border-radius: 0.6rem;
+}
+
+/* Title and hint on the left, the Specific / General switch on the right. */
+.walk__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.walk__heading {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: 0.2rem;
+}
+
+/* The Specific / General switch, with the colour-mapping button under it. */
+.walk__controls {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.walk__terms {
+  display: inline-flex;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.45rem;
+  overflow: hidden;
+}
+
+.walk__terms button {
+  padding: 0.35rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.walk__terms button + button {
+  border-left: 1px solid var(--nl-green-dim);
+}
+
+.walk__terms button[aria-pressed='true'] {
+  background: rgb(61 255 143 / 0.15);
+  color: var(--nl-green);
+}
+
+.walk__terms button:hover {
+  color: var(--nl-green);
+}
+
+.walk__terms button:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: -2px;
+}
+
+.walk__title {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.walk__hint {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+/* Wide: inputs | lines | neuron | arrow | answer. The two inputs are equally
+   tall and exactly fill the lines' height (no row gap), so each line meets the
+   middle of its input at 25% or 75%, and the neuron's left edge at 50%. */
+.walk__diagram {
+  display: grid;
+  grid-template-columns: minmax(5rem, 7.5rem) minmax(3rem, 1fr) 5rem 1.5rem minmax(4.75rem, 8.5rem);
+  grid-template-rows: 1fr 1fr auto;
+  align-items: center;
+}
+
+.walk__input {
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  margin: 0.3rem 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.6);
+  color: var(--nl-green-dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.walk__input--sunny {
+  grid-area: 1 / 1;
+}
+
+.walk__input--free {
+  grid-area: 2 / 1;
+}
+
+.walk__input[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.1);
+  color: var(--nl-green);
+}
+
+.walk__input:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.walk__input:focus-visible,
+.walk__summary:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.walk__input-name {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+}
+
+.walk__input-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.walk__input-state {
+  font-size: 0.75rem;
+}
+
+.walk__input-symbol {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.walk__links {
+  position: relative;
+  align-self: stretch;
+}
+
+.walk__links--across {
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.walk__links--down,
+.walk__arrow--down,
+.walk__bias-arrow--left {
+  display: none;
+}
+
+.walk__links svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Sits on the middle of its line. In general terms it has two lines, so the
+   weight's name ("Weight 1") shows just above the line and its value below. */
+.walk__weight {
+  position: absolute;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  padding: 0 0.2rem;
+  border-radius: 0.2rem;
+  background: var(--nl-bg);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--nl-text);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.walk__weight-name {
+  font-size: 0.7rem;
+  color: var(--nl-green);
+}
+
+.walk__weight--sunny {
+  top: 37.5%;
+}
+
+.walk__weight--free {
+  top: 62.5%;
+}
+
+.walk__neuron {
+  grid-area: 1 / 3 / 3 / 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.1rem;
+  width: 5rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--nl-green);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  box-shadow: 0 0 0.8rem var(--nl-glow-soft);
+}
+
+.walk__neuron-label {
+  font-size: 0.6rem;
+  color: var(--nl-green-dim);
+}
+
+.walk__neuron-total {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.walk__bias {
+  grid-area: 3 / 3;
+  display: grid;
+  justify-items: center;
+  font-size: 0.75rem;
+  color: var(--nl-text);
+  white-space: nowrap;
+}
+
+.walk__bias-arrow {
+  line-height: 1;
+  color: var(--nl-green-dim);
+}
+
+/* When it wraps, it breaks between the name and "= −0.5", never inside them. */
+.walk__bias-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.35em;
+}
+
+.walk__bias-text > span {
+  white-space: nowrap;
+}
+
+.walk__arrow {
+  color: var(--nl-green);
+}
+
+.walk__arrow--across {
+  grid-area: 1 / 4 / 3 / 5;
+}
+
+.walk__arrow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.walk__output {
+  grid-area: 1 / 5 / 3 / 6;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.6rem 0.4rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.6rem;
+  color: var(--nl-green-dim);
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.walk__output[data-answer='1'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.1);
+  color: var(--nl-green);
+  box-shadow: 0 0 0.8rem var(--nl-glow-soft);
+}
+
+.walk__output-answer {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.walk__output-text {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+/* The formula: symbols on top, this moment's numbers right under each one. */
+.walk__formula {
+  display: grid;
+  grid-template-columns: repeat(11, auto);
+  justify-content: start;
+  justify-items: center;
+  gap: 0.15rem 0.45rem;
+  margin: 1rem 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.walk__formula-symbol {
+  color: var(--nl-green-dim);
+}
+
+.walk__formula-value {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.walk__legend {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+.walk__rule {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--nl-text);
+}
+
+/* The step: a number line with 0 in the middle. Right of 0 means 1. */
+.walk__line {
+  margin-top: 1rem;
+}
+
+.walk__track {
+  position: relative;
+  height: 0.75rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 999px;
+}
+
+.walk__zone--yes {
+  position: absolute;
+  inset: 0 0 0 50%;
+  border-radius: 0 999px 999px 0;
+  background: rgb(61 255 143 / 0.12);
+}
+
+.walk__zero {
+  position: absolute;
+  top: -0.4rem;
+  bottom: -0.4rem;
+  left: 50%;
+  width: 2px;
+  background: var(--nl-green-dim);
+  transform: translateX(-50%);
+}
+
+.walk__marker {
+  position: absolute;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--nl-green-dim);
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.walk__marker[data-answer='1'] {
+  background: var(--nl-green);
+  box-shadow: 0 0 0.5rem var(--nl-glow);
+}
+
+.walk__scale {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--nl-green-dim);
+}
+
+.walk__scale-zero {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Optional: change the weights and bias. */
+.walk__more {
+  margin-top: 1rem;
+}
+
+.walk__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--nl-green);
+  cursor: pointer;
+}
+
+.walk__summary::-webkit-details-marker {
+  display: none;
+}
+
+.walk__more[open] .walk__plus,
+.walk__more:not([open]) .walk__minus {
+  display: none;
+}
+
+.walk__slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--nl-text);
+}
+
+.walk__slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--nl-green);
+}
+
+.walk__slider-value {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.walk__reset {
+  margin-top: 0.9rem;
+}
+
+/* Colour mapping (the palette button; ../colours.js). Each part names its
+   variable with data-var, and colours.css gives it that variable's colour
+   (--v), a fainter one (--v-dim) and a wash (--v-tint), so a variable looks
+   the same in the formula and on the diagram. */
+
+/* Words and numbers: the formula, the sentence under it, the weights, the bias, the sliders. */
+.walk[data-colours='on'] .walk__formula [data-var],
+.walk[data-colours='on'] .walk__rule [data-var],
+.walk[data-colours='on'] .walk__weight[data-var],
+.walk[data-colours='on'] .walk__weight[data-var] .walk__weight-name,
+.walk[data-colours='on'] .walk__bias[data-var],
+.walk[data-colours='on'] .walk__slider[data-var] {
+  color: var(--v);
+}
+
+.walk[data-colours='on'] .walk__rule [data-var] {
+  font-weight: 700;
+}
+
+.walk[data-colours='on'] .walk__bias-arrow {
+  color: var(--v-dim);
+}
+
+.walk[data-colours='on'] .walk__slider-value {
+  color: inherit;
+}
+
+.walk[data-colours='on'] .walk__slider input {
+  accent-color: var(--v);
+}
+
+/* Inputs: their colour when on (1), fainter when off (0). */
+.walk[data-colours='on'] .walk__input {
+  border-color: var(--v-dim);
+  color: var(--v-dim);
+}
+
+.walk[data-colours='on'] .walk__input[aria-pressed='true'] {
+  border-color: var(--v);
+  background: var(--v-tint);
+  color: var(--v);
+}
+
+.walk[data-colours='on'] .walk__input:hover {
+  box-shadow: 0 0 0.6rem var(--v-tint);
+}
+
+/* The total: the neuron, and its dot on the number line. */
+.walk[data-colours='on'] .walk__neuron {
+  border-color: var(--v);
+  box-shadow: 0 0 0.8rem var(--v-tint);
+}
+
+.walk[data-colours='on'] .walk__neuron-label {
+  color: var(--v-dim);
+}
+
+.walk[data-colours='on'] .walk__neuron-total {
+  color: var(--v);
+}
+
+.walk[data-colours='on'] .walk__marker {
+  background: var(--v);
+  box-shadow: 0 0 0.5rem var(--v-dim);
+}
+
+/* Narrow (phones): top to bottom. Inputs side by side in the outer thirds,
+   lines down into the neuron (whose top is at the lines' bottom middle), the
+   bias beside it, then an arrow down to the answer. */
+@container (max-width: 30rem) {
+  .walk__diagram {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 3.25rem auto auto auto;
+  }
+
+  .walk__input {
+    margin: 0;
+  }
+
+  .walk__input--free {
+    grid-area: 1 / 3;
+  }
+
+  .walk__links--across,
+  .walk__arrow--across,
+  .walk__bias-arrow--up {
+    display: none;
+  }
+
+  .walk__links--down {
+    display: block;
+    grid-area: 2 / 1 / 3 / 4;
+  }
+
+  .walk__links--down .walk__weight--sunny {
+    top: 50%;
+    left: 33.333%;
+  }
+
+  .walk__links--down .walk__weight--free {
+    top: 50%;
+    left: 66.667%;
+  }
+
+  .walk__neuron {
+    grid-area: 3 / 2;
+    align-self: start;
+    justify-self: center;
+    width: 4.5rem;
+  }
+
+  .walk__bias {
+    grid-area: 3 / 3;
+    display: flex;
+    gap: 0.3rem;
+    justify-self: start;
+    padding-left: 0.4rem;
+    white-space: normal; /* "Bias (B) = −0.5" wraps instead of running off the edge */
+  }
+
+  .walk__formula {
+    gap: 0.15rem 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  .walk__bias-arrow--left {
+    display: inline;
+  }
+
+  .walk__arrow--down {
+    display: block;
+    grid-area: 4 / 2;
+    justify-self: center;
+    width: 0.8rem;
+    margin: 0.3rem 0;
+  }
+
+  .walk__output {
+    grid-area: 5 / 1 / 6 / 4;
+    justify-self: center;
+    min-width: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walk__input,
+  .walk__output,
+  .walk__marker {
+    transition: none;
+  }
+}

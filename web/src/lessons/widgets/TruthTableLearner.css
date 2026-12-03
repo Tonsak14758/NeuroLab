@@ -1,0 +1,553 @@
+/* Lesson 1, Learning: three perceptrons learn a truth table (TruthTableLearner.jsx). */
+.learner {
+  container-type: inline-size;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 1px dashed var(--nl-green-dim);
+  border-radius: 0.6rem;
+}
+
+.learner__caption {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.learner__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.learner__hint {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+.learner__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Ready-made tables, and the palette button on the right. */
+.learner__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.learner__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.learner__presets button,
+.learner__params button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.learner__presets button[aria-pressed='true'],
+.learner__params button[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.12);
+  color: var(--nl-green);
+  font-weight: 700;
+}
+
+.learner__presets button:hover,
+.learner__params button:hover,
+.learner__target:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.learner button:focus-visible,
+.learner__slider input:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+/* Activation function: Sigmoid | None. */
+.learner__activation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.3rem 0 1rem;
+  font-size: 0.8rem;
+  color: var(--nl-text);
+}
+
+.learner__activation-name {
+  margin-right: 0.2rem;
+}
+
+.learner__activation button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--nl-green-dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.learner__activation button[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.12);
+  color: var(--nl-green);
+  font-weight: 700;
+}
+
+.learner__activation button:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+/* Big totals (with sigmoid), or no activation function: a note under the network. */
+.learner__note {
+  max-width: 26rem;
+  margin-top: 0.8rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #ffd84d;
+  border-radius: 0.5rem;
+  background: rgb(255 216 77 / 0.08);
+}
+
+.learner__note p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--nl-text);
+}
+
+.learner__note .maths {
+  margin-top: 0.5rem;
+}
+
+.learner__note--none {
+  border-color: var(--nl-red);
+  background: rgb(255 107 107 / 0.08);
+}
+
+/* One column when narrow; the network and its sliders beside the table when wide. */
+.learner__body {
+  display: grid;
+  gap: 1.2rem;
+}
+
+@container (min-width: 44rem) {
+  .learner__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* The truth table. */
+.learner__table {
+  width: 100%;
+  max-width: 26rem;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--nl-text);
+}
+
+.learner__table th {
+  padding: 0.25rem 0.2rem 0.4rem;
+  border-bottom: 1px solid var(--nl-green-dim);
+  font-weight: 700;
+  color: var(--nl-green-dim);
+}
+
+.learner__table td {
+  padding: 0.15rem 0.2rem;
+}
+
+.learner__table tbody tr {
+  cursor: pointer;
+}
+
+.learner__table tbody tr[data-chosen] {
+  background: rgb(61 255 143 / 0.1);
+  outline: 1px solid var(--nl-green-dim);
+}
+
+.learner__table tfoot td {
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--nl-green-dim);
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.learner__table tfoot td:first-child {
+  text-align: right;
+  font-weight: 400;
+  color: var(--nl-text);
+}
+
+.learner__target {
+  min-width: 2.25rem;
+  min-height: 1.9rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.35rem;
+  background: #000;
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.learner__target[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.15);
+  color: var(--nl-green);
+}
+
+.learner__mark {
+  font-weight: 700;
+}
+
+/* Learn, Step, Reset; the learning rate; how it's going. */
+.learner__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.learner__controls .nl-button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.learner__slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--nl-text);
+}
+
+.learner__slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 1.6rem;
+  accent-color: var(--nl-green);
+}
+
+.learner__slider-value {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.learner__rate {
+  max-width: 26rem;
+  margin-top: 0.8rem;
+}
+
+.learner__progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--nl-text);
+}
+
+.learner__count,
+.learner__loss-now {
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.learner__right[data-solved] {
+  font-weight: 700;
+  color: #ffd84d;
+}
+
+.learner__loss {
+  max-width: 26rem;
+  margin-top: 0.4rem;
+}
+
+.learner__loss svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The 8 cases as two squares, I1 = 0 and I1 = 1 (CaseChart.jsx), under the
+   loss chart: side by side when there's room, one above the other when not.
+   The gap leaves room for the corners' names, which reach past the squares. */
+.learner__cases {
+  max-width: 30rem;
+  margin-top: 0.9rem;
+}
+
+.learner__squares {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.9rem 2.6rem;
+  margin-top: 0.6rem;
+}
+
+.learner__square .case-chart__plot {
+  max-width: 12rem;
+}
+
+.learner__status {
+  max-width: 26rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--nl-text);
+}
+
+/* Test it: the three inputs as switches, the answer, and what the table wants. */
+.learner__test {
+  max-width: 26rem;
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 0.8rem 0.8rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+}
+
+.learner__test-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+.learner__switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.learner__switch {
+  min-width: 4.2rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.6);
+  color: var(--nl-green-dim);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.learner__switch[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.1);
+  color: var(--nl-green);
+}
+
+.learner__switch:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.learner__answer {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--nl-text);
+}
+
+.learner__says {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The network: nodes placed in % over the lines. */
+.learner__network {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 1.55;
+}
+
+.learner__network svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.learner__node {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.05rem;
+  transform: translate(-50%, -50%);
+  padding: 0.3rem 0.45rem;
+  border: 1.5px solid var(--nl-green-dim);
+  border-radius: 0.55rem;
+  background: var(--nl-bg);
+  color: var(--nl-text);
+  font: inherit;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.learner__node--input {
+  min-width: 2.4rem;
+}
+
+.learner__node--input[data-on] {
+  border-color: var(--nl-green);
+}
+
+.learner__node--perceptron {
+  min-width: 5.2rem;
+  cursor: pointer;
+}
+
+.learner__node--perceptron[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(4 21 12);
+  box-shadow: 0 0 0.7rem var(--nl-glow-soft);
+}
+
+.learner__node-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.learner__node-total {
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.learner__node-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.learner__tap {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--nl-green-dim);
+}
+
+.learner__weights {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 26rem;
+  margin: 0.7rem 0 0;
+  padding: 0.7rem 0.8rem 0.8rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.5rem;
+}
+
+.learner__weights legend {
+  padding: 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+/* The working: the loss, and the next step for one number. */
+.learner__working {
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgb(31 138 79 / 0.6);
+}
+
+.learner__heading {
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.learner__heading:first-child {
+  margin-top: 0;
+}
+
+.learner__params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+/* Narrow: smaller nodes, so the network fits a phone. */
+@container (max-width: 24rem) {
+  .learner__node {
+    padding: 0.2rem 0.3rem;
+  }
+
+  .learner__node--perceptron {
+    min-width: 4.4rem;
+  }
+
+  .learner__node-total {
+    font-size: 0.62rem;
+  }
+
+  .learner__table {
+    font-size: 0.75rem;
+  }
+}
+
+/* Colour mapping (the palette button; ../colours.css gives --v). */
+.learner[data-colours='on'] .learner__table [data-var],
+.learner[data-colours='on'] .learner__node [data-var],
+.learner[data-colours='on'] .learner__node--input[data-var] .learner__node-name,
+.learner[data-colours='on'] .learner__node--input[data-var] .learner__node-value,
+.learner[data-colours='on'] .learner__slider[data-var],
+.learner[data-colours='on'] .learner__slider[data-var] .learner__slider-value,
+.learner[data-colours='on'] .learner__params [data-var] {
+  color: var(--v);
+}
+
+.learner[data-colours='on'] .learner__node--input[data-var] {
+  border-color: var(--v-dim);
+}
+
+.learner[data-colours='on'] .learner__node--input[data-var][data-on] {
+  border-color: var(--v);
+  background: var(--v-tint);
+}
+
+.learner[data-colours='on'] .learner__slider[data-var] input {
+  accent-color: var(--v);
+}
+
+.learner[data-colours='on'] .learner__switch[data-var] {
+  border-color: var(--v-dim);
+  color: var(--v-dim);
+}
+
+.learner[data-colours='on'] .learner__switch[data-var][aria-pressed='true'] {
+  border-color: var(--v);
+  background: var(--v-tint);
+  color: var(--v);
+}
+
+.learner[data-colours='on'] .learner__answer [data-var] {
+  color: var(--v);
+}

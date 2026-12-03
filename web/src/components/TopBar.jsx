@@ -32,6 +32,7 @@ export default function TopBar() {
       <button
         type="button"
         className="topbar__button"
+        data-control="languageFlag"
         aria-label={switchLabel}
         title={switchLabel}
         onClick={switchLanguage}
@@ -41,6 +42,7 @@ export default function TopBar() {
       <button
         type="button"
         className="topbar__button"
+        data-control="settingsButton"
         aria-label={t('topbar.settings')}
         title={t('topbar.settings')}
         aria-haspopup="dialog"

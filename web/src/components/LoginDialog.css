@@ -1,0 +1,71 @@
+.login__wide {
+  width: 100%;
+}
+
+.login__hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+.login__or {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.1rem 0;
+  font-size: 0.8rem;
+  color: var(--nl-green-dim);
+}
+
+.login__or::before,
+.login__or::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--nl-green-dim);
+}
+
+.login__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.login__input {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.4rem;
+  background: #000;
+  color: var(--nl-green);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.login__input::placeholder {
+  color: var(--nl-green-dim);
+}
+
+.login__input:hover {
+  border-color: var(--nl-green);
+}
+
+.login__input:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.login__open {
+  margin-top: 0.6rem;
+}
+
+.login__status {
+  min-height: 1.4em;
+  margin: 0.9rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.login__status[data-kind='error'] {
+  color: var(--nl-red);
+}

@@ -1,0 +1,59 @@
+.account {
+  max-width: 46rem; /* a small panel: stretched across a wide screen it reads badly */
+  padding: 1.25rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.55);
+}
+
+.account__heading {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.account__notice,
+.account__warning {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--nl-green);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.account__label {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--nl-green-dim);
+}
+
+/* Looks like the box the words are typed into under Log in. A click selects all six. */
+.account__words {
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.4rem;
+  background: #000;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  user-select: all;
+}
+
+.account__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.account__hint {
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--nl-green-dim);
+}
+
+.account__confirm .account__actions {
+  margin-bottom: 0;
+}

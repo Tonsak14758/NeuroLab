@@ -1,0 +1,219 @@
+/* Hint mode (useHints.js): the light-bulb button, the lit and faded sections,
+   and the card that sticks to the bottom of the screen. */
+
+/* The light bulb, like the palette button beside it (../colours.css). */
+.hint-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--nl-green-dim);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hint-button:hover {
+  color: var(--nl-green);
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.hint-button[aria-pressed='true'] {
+  border-color: var(--nl-green);
+  background: rgb(61 255 143 / 0.12);
+  color: var(--nl-green);
+}
+
+.hint-button:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.hint-button svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* A diagram's buttons at the top right: the light bulb, then the palette. */
+.widget-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* While hints show: the step's section lit, the others faded (still usable). */
+[data-hint-part] {
+  scroll-margin-top: 4.5rem;
+}
+
+[data-hinting] [data-hint-part] {
+  transition: opacity 0.25s ease;
+}
+
+[data-hinting] [data-hint-part]:not([data-hint-on]) {
+  opacity: 0.35;
+}
+
+[data-hinting] [data-hint-part][data-hint-on] {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 5px;
+  border-radius: 0.35rem;
+  box-shadow: 0 0 1.1rem var(--nl-glow-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hinting] [data-hint-part] {
+    transition: none;
+  }
+}
+
+/* The card: last in the diagram, so it sticks to the bottom of the screen
+   while the diagram is in view. Its words scroll inside it on short screens. */
+.hint-card {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 5;
+  max-width: 34rem;
+  margin: 1.2rem auto 0;
+  padding: 0.7rem 0.85rem 0.8rem;
+  border: 1px solid var(--nl-green);
+  border-radius: 0.6rem;
+  background: var(--nl-bg);
+  box-shadow:
+    0 0 0 0.35rem rgb(0 0 0 / 0.6),
+    0 0 1.2rem var(--nl-glow-soft);
+  color: var(--nl-text);
+}
+
+.hint-card:focus {
+  outline: none;
+}
+
+.hint-card:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 3px;
+}
+
+.hint-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.hint-card__count {
+  font-size: 0.72rem;
+  color: var(--nl-green-dim);
+}
+
+.hint-card__exit {
+  min-width: 2.1rem;
+  min-height: 2.1rem;
+  border: 1px solid var(--nl-green-dim);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--nl-green);
+  font: inherit;
+  cursor: pointer;
+}
+
+.hint-card__exit:hover {
+  box-shadow: 0 0 0.6rem var(--nl-glow-soft);
+}
+
+.hint-card__exit:focus-visible {
+  outline: 2px solid var(--nl-green);
+  outline-offset: 2px;
+}
+
+.hint-card__body {
+  max-height: 36vh;
+  overflow-y: auto;
+}
+
+.hint-card__title {
+  margin: 0.15rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.hint-card__fields {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.hint-card__field {
+  display: grid;
+  gap: 0.05rem;
+}
+
+.hint-card__field dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--nl-green);
+}
+
+.hint-card__field dd {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.hint-card__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.hint-card__nav .nl-button {
+  min-height: 2.4rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.hint-card__nav .nl-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Narrow diagrams (phones): a smaller card, so the lit section shows above it;
+   its words scroll inside. */
+@container (max-width: 30rem) {
+  .hint-card {
+    padding: 0.55rem 0.7rem 0.65rem;
+  }
+
+  .hint-card__body {
+    max-height: 24vh;
+  }
+
+  .hint-card__title {
+    margin-bottom: 0.3rem;
+    font-size: 0.88rem;
+  }
+
+  .hint-card__field dd {
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  .hint-card__nav {
+    margin-top: 0.5rem;
+  }
+
+  .hint-card__nav .nl-button {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.8rem;
+  }
+}
